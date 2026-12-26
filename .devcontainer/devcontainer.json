@@ -1,0 +1,9 @@
+{
+  "name": "Freeciv mobil",
+  "build": { "dockerfile": "../Dockerfile", "context": "..", "target": "codespace" },
+  "remoteUser": "player",
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "Freeciv", "onAutoForward": "openBrowser" } },
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "postAttachCommand": "bash .devcontainer/adresse.sh"
+}

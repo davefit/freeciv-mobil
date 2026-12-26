@@ -1,0 +1,15 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target codespace -t freeciv-codespace .
+      - run: docker build -t freeciv-mobil .
+      - run: docker run -d --name fc -p 8080:8080 freeciv-mobil && sleep 3
+      - run: docker exec fc python3 tests/smoke.py
+      - if: always()
+        run: docker logs fc

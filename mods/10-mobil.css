@@ -1,0 +1,15 @@
+/* Eigene Gestaltung. Wird nach dem Original-CSS geladen. */
+@media (max-width: 640px), (max-height: 590px) {
+  #game_unit_orders_default {
+    left: 0; right: 0; bottom: 52px; width: auto; min-width: 0; height: auto;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px 4px;
+    box-sizing: border-box; z-index: 5;
+  }
+  #game_unit_orders_default .order_button { float: none; margin: 0; padding: 0; width: 44px; height: 44px; }
+  #game_unit_orders_default .order_button img {
+    display: block; width: 44px; height: 44px; border-radius: 8px; background: rgba(0,0,0,.55);
+  }
+  /* Einheiten-Info nach oben rechts unter das Nachrichtenfeld */
+  .unit_dialog { left: auto !important; right: 6px !important; top: 135px !important;
+                 bottom: auto !important; width: 150px !important; height: auto !important; }
+}

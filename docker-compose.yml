@@ -1,0 +1,18 @@
+services:
+  freeciv:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Leer = kein Passwort. Vor dem Betrieb im Internet unbedingt setzen (Datei .env).
+      FREECIV_PASSWORD: ${FREECIV_PASSWORD:-}
+    volumes:
+      - spielstaende:/app/saves
+      # Diese Ordner kannst du direkt bearbeiten, ohne neu zu bauen:
+      - ./rulesets:/app/rulesets:ro
+      - ./mods:/app/mods:ro
+      - ./config:/app/config:ro
+      - ./web:/app/web:ro
+volumes:
+  spielstaende:

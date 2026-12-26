@@ -1,0 +1,28 @@
+# Startwerte jeder neuen Partie. Zeilen mit # sind Kommentare.
+rulesetdir webperimental
+mapimg define 'zoom=2:map=tcub:turns=5:format=png'
+cmdlevel ctrl first
+set topology ""
+set wrap WRAPX
+set nationset all
+set maxplayers 32
+set allowtake H1Ah1adOo
+set autotoggle disabled
+set netwait 20
+set nettimeout 120
+set pingtime 30
+set pingtimeout 160
+set threaded_save enabled
+set compresstype xz
+set globalwarming disabled
+set nuclearwinter disabled
+
+# Automatisch speichern: jede Runde und beim Beenden
+set savename auto
+set saveturns 1
+set autosaves "TURN|GAMEOVER|QUITIDLE|INTERRUPT"
+
+# Kartengroesse (in 1000 Feldern), Landanteil in %, Spieler inkl. KI
+set size 4
+set landm 40
+set aifill 5

@@ -1,0 +1,4 @@
+saves/
+logs/
+__pycache__/
+.env
