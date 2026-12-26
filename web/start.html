@@ -35,6 +35,7 @@ h2{font-size:19px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li a{
 <a id="resume" class="g" hidden>Weiterspielen</a>
 <button class="g" id="neu">Neue Partie</button>
 <section id="s" hidden><h2>Gespeicherte Spiele</h2><ul id="l"></ul></section>
+<button class="g z" id="akt" style="margin-top:26px;min-height:52px;padding:12px;font-size:17px">Spiel aktualisieren</button>
 <footer>Freie Software auf Basis von <a href="https://github.com/freeciv/freeciv-web">Freeciv-web</a>, <a href="/docs/LICENSE.txt">AGPL&nbsp;v3</a>. <a href="https://github.com/davefit/freeciv-mobil">Quellcode</a></footer>
 </main>
 <main id="w" hidden>
@@ -48,6 +49,7 @@ h2{font-size:19px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li a{
 {
   const lies = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, name = lies("n_name") || "spieler";
 const $ = i => document.getElementById(i);
+  $("akt").onclick = async () => { const b = $("akt"); b.disabled = true; b.textContent = "Wird geladen …"; let t = "Hat nicht geklappt, später noch einmal versuchen"; try { const r = await (await fetch("/aktualisieren", { method: "POST", headers: { "X-Freeciv": "1" } })).json(); if (r.ok && r.neu) { b.textContent = "Neue Version geladen"; return setTimeout(() => location.reload(), 900); } if (r.ok) t = "Du hast schon die neueste Version"; } catch (e) {} b.textContent = t; b.disabled = false; };
   // ---- Neue Partie in drei Schritten
   const W = {
     karte: [["2", "Klein", "Kurz"], ["4", "Mittel", "Ausgewogen"], ["8", "Groß", "Lang"]],

@@ -231,6 +231,27 @@ class SaveList(Base):
         self.write(";".join(SAVE_RE.sub("", f.name) for f in found) + ";")
 
 
+class Update(Base):
+    """Neueste Fassung aus dem Repository holen (Knopf auf der Startseite)."""
+    async def post(self):
+        # Eigener Kopf: Fremde Seiten koennen ihn nicht ohne Erlaubnis mitschicken
+        if self.request.headers.get("X-Freeciv") != "1":
+            return self.send_error(403)
+        if not (BASE / ".git").exists():
+            return self.write({"ok": False, "text": "Hier nicht moeglich, das Paket stammt nicht aus Git."})
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "git", "pull", "--ff-only", cwd=BASE, stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            out, _ = await asyncio.wait_for(proc.communicate(), 60)
+        except (OSError, asyncio.TimeoutError) as err:
+            log.warning("Aktualisieren fehlgeschlagen: %s", err)
+            return self.write({"ok": False, "text": "Keine Antwort von GitHub."})
+        text = out.decode("utf-8", "replace")
+        log.info("Aktualisieren: %s", text.strip())
+        self.write({"ok": proc.returncode == 0, "neu": "Already up to date" not in text})
+
+
 class Answer(Base):
     """Feste Antworten fuer Endpunkte des Originals, die hier keine Rolle spielen."""
     def initialize(self, text=""):
@@ -332,7 +353,7 @@ def app():
         (r"/", Home), (r"/login", Login), (r"/webclient/", Client),
         (r"/(?:css/)?bundle\.(js|css)", Bundle),
         (r"/civclientlauncher", Launcher), (r"/alive/(\d+)", Alive),
-        (r"/listsavegames", SaveList),
+        (r"/listsavegames", SaveList), (r"/aktualisieren", Update),
         (r"/validate_user", Answer, {"text": "user_does_not_exist"}),
         (r"/freeciv_time_played_stats", Answer), (r"/hall_of_fame_post", Answer),
         (r"/civsocket/(\d+)/status", Answer),
