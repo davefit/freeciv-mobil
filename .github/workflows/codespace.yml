@@ -1,0 +1,30 @@
+name: Codespace und Spiel
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  spielen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Codespace nachbauen und starten
+        run: npx --yes @devcontainers/cli@0 up --workspace-folder . | tee start.json
+      - name: Adresse im Terminal
+        run: npx --yes @devcontainers/cli@0 exec --workspace-folder . bash .devcontainer/adresse.sh
+      - name: Laeuft der Dienst?
+        run: npx --yes @devcontainers/cli@0 exec --workspace-folder . python3 tests/smoke.py
+      - name: Browser installieren
+        run: pip install playwright && playwright install --with-deps webkit chromium
+      - name: Durchspielen
+        run: |
+          ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(docker ps -q | head -1))
+          python tests/spiel.py "http://$ip:8080"
+      - name: Protokoll
+        if: always()
+        run: tail -n 60 logs/*.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder
+          path: bild-*.png
