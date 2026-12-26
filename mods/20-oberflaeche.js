@@ -264,7 +264,7 @@
     menu: function () {
       var c = Object.values(cities).filter(mine);
       return [de(nations[me().nation].plural || nations[me().nation].adjective), "<h3>Städte</h3>" + (c.map(function (o) { var t = get_city_production_type(o); return '<button class="n_reihe" data-tu="zustadt" data-v="' + o.id + '"><span><b>' + esc(o.name) + "</b><small>Größe " + o.size + ", baut " + esc(t ? de(t.name) : "nichts") + "</small></span><em>" + runden(get_city_production_time(o)) + "</em></button>"; }).join("") || "<p>Noch keine. Wähle einen Siedler und tippe auf „Stadt gründen“.</p>") +
-        '<h3>Reich</h3><div class="n_gitter"><button data-tu="blatt" data-v="steuern">Steuern</button><button data-tu="blatt" data-v="regierung">Regierung</button><button data-tu="blatt" data-v="voelker">Völker</button><button data-tu="blatt" data-v="log">Meldungen</button><button data-tu="speichern">Speichern</button><button data-tu="klassisch">Klassische Ansicht</button><button data-tu="heim">Hauptmenü</button></div>'];
+        '<h3>Reich</h3><div class="n_gitter"><button data-tu="blatt" data-v="steuern">Steuern</button><button data-tu="blatt" data-v="regierung">Regierung</button><button data-tu="blatt" data-v="voelker">Völker</button><button data-tu="blatt" data-v="log">Meldungen</button><button data-tu="speichern">Speichern</button><button data-tu="klassisch">Klassische Ansicht</button><button data-tu="blatt" data-v="start">Hilfe</button><button data-tu="heim">Hauptmenü</button></div>'];
     },
     steuern: function () {
       var p = me(), max = government_max_rate(p.government); if (!steuer) steuer = { tax: p.tax, luxury: p.luxury, science: p.science };
@@ -284,10 +284,12 @@
         '<h3>Vorschlagen</h3><div class="n_gitter">' + k(5, ich, 0, "Feuerpause") + k(6, ich, 0, "Frieden") + k(7, ich, 0, "Bündnis") + '<button data-tu="botschaft">Botschaften tauschen</button>' + k(1, ich, 50, "50 Gold bieten") + k(1, id, 50, "50 Gold verlangen") + "</div>" + '<button class="n_reihe" data-tu="abbruch" style="margin-top:12px"><span>Gespräch beenden</span></button>'];
     },
     log: function () { return ["Meldungen", log.map(function (l, i) { return '<button class="n_reihe" data-tu="logziel" data-v="' + i + '"><span><small>Runde ' + l.t + "</small>" + esc(l.x) + "</span></button>"; }).join("") || "<p>Noch nichts passiert.</p>"]; },
+    start: function () { return ["So geht es los", '<ol class="n_hilfe"><li><b>Stadt gründen.</b> Wähle einen Siedler und tippe auf „Stadt gründen“. Am besten gleich in der ersten Runde.</li><li><b>Umschauen.</b> Schick den Entdecker los: „Erkunden“ macht das von allein.</li><li><b>Bautrupps arbeiten lassen.</b> „Automatisch“ genügt für den Anfang.</li><li><b>Dem großen Knopf folgen.</b> Er zeigt immer, was als Nächstes ansteht.</li></ol><button class="n_gross" data-tu="los">Los geht es</button>']; },
     text: function (d) { return [d.t, '<p style="white-space:pre-line">' + esc(d.x) + "</p>"]; },
     frage: function (d) { return [d.t, "<p>" + esc(d.x) + '</p><button class="n_gross" data-tu="ja">' + esc(d.j) + "</button>"]; }
   };
   var TU = {
+    los: function () { zu(); var s = wartend().find(function (u) { return unit_type(u).name == "Settlers"; }); if (s) waehle(s); },
     klausel: function (d) { create_clause_req(blattDaten, +d.g, +d.t, +d.v); },
     klauselweg: function (d) { remove_clause_req(blattDaten, +d.v); },
     botschaft: function () { create_clause_req(blattDaten, me().playerno, CLAUSE_EMBASSY, 1); create_clause_req(blattDaten, blattDaten, CLAUSE_EMBASSY, 1); },
@@ -327,6 +329,13 @@
   setInterval(malen, 1000);
   setInterval(function () { if (spielt() && !blattArt && !einheit() && !feld && gesendet != game_info.turn) { var w = wartend(); if (w.length && !malen.auto) { malen.auto = game_info.turn; waehle(w[0]); } } if (game_info && malen.auto != game_info.turn) malen.auto = 0; }, 700);
 
+  // Kurze Hilfe beim allerersten Spiel
+  var hilfe = setInterval(function () {
+    if (!spielt() || blattArt || !wartend().length) return; clearInterval(hilfe);
+    if (game_info.turn > 1) return; try { if (localStorage.getItem("n_hilfe")) return; localStorage.setItem("n_hilfe", "1"); } catch (e) {}
+    blatt("start");
+  }, 800);
+
   // Start ohne Namensdialog. Einstellungen kommen von der Startseite.
   var intro = init_common_intro_dialog;
   init_common_intro_dialog = function () {
@@ -336,8 +345,21 @@
     if (stand) { game_loaded = true; wait_for_text("You are logged in as", function () { send_message("/load " + decodeURIComponent(stand)); }); wait_for_text("Load complete", function () { setTimeout(pregame_start_game, 600); }); }
   };
   var los = pregame_start_game;
+  /* Auswahl der Startseite an den Spielserver geben, erst dann beginnen. */
+  function waehleVolk(name) {
+    var n = Object.values(nations).find(function (x) { return x.rule_name == name; }), nr = client.conn.player_num; if (!n || nr == null) return false;
+    var chef = (n.leader_name || [])[(n.leader_is_male || []).findIndex(Boolean)] || (n.leader_name || [])[0] || username;
+    send_request(JSON.stringify({ pid: packet_nation_select_req, player_no: nr, nation_no: n.id, is_male: true, name: chef, style: n.style })); return true;
+  }
   pregame_start_game = function () {
-    if ($.getUrlVar("action") == "new" && !pregame_start_game.fertig) { pregame_start_game.fertig = true; var g = parseInt($.getUrlVar("gegner")), k = parseInt($.getUrlVar("karte")), s = $.getUrlVar("stufe"); if (g > 0 && g < 12) send_message("/set aifill " + (g + 1)); if (k > 0 && k < 13) send_message("/set size " + k); if (["novice", "easy", "normal", "hard"].indexOf(s) >= 0) send_message("/" + s); setTimeout(los, 500); } else los();
+    if ($.getUrlVar("action") != "new" || pregame_start_game.fertig) return los();
+    pregame_start_game.fertig = true;
+    var g = parseInt($.getUrlVar("gegner")), k = parseInt($.getUrlVar("karte")), s = $.getUrlVar("stufe"), l = $.getUrlVar("land"), v = decodeURIComponent(($.getUrlVar("volk") || "").replace(/\+/g, " ").replace(/#.*$/, ""));
+    if (g > 0 && g < 12) send_message("/set aifill " + (g + 1));
+    if (k > 0 && k < 13) send_message("/set size " + k);
+    if (l == "inseln") { send_message("/set generator ISLAND"); send_message("/set landm 30"); } else if (l == "kontinent") { send_message("/set generator FRACTAL"); send_message("/set landm 60"); }
+    if (["novice", "easy", "normal", "hard"].indexOf(s) >= 0) send_message("/" + s);
+    var versuch = 0; (function weiter() { if (v && !waehleVolk(v) && versuch++ < 20) return setTimeout(weiter, 250); setTimeout(los, 600); })();
   };
   load_game_check = function () {};
 })();

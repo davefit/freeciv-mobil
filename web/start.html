@@ -19,27 +19,71 @@ main{width:min(100%,460px);margin:auto;padding:0 20px 32px}svg{display:block;wid
 .g[hidden]{display:none}.z{background:#28565f;color:#f3f7f2}fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1a4149;border-radius:14px;padding:4px}legend{float:left;grid-column:1/-1;padding:6px 10px 2px;color:#a9c4c4;font-size:15px}
 label{position:relative}input{position:absolute;opacity:0;inset:0}span{display:grid;place-items:center;min-height:46px;border-radius:11px}input:checked+span{background:#f3f7f2;color:#10282e;font-weight:700}input:focus-visible+span{outline:3px solid #ffd05c}
 h2{font-size:19px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li a{display:flex;justify-content:space-between;gap:10px;background:#1a4149;border-radius:12px;padding:14px;margin-bottom:6px;color:inherit;text-decoration:none}li small{color:#a9c4c4;font-size:14px;white-space:nowrap}footer{margin-top:28px;color:#a9c4c4;font-size:14px;text-align:center}footer a{color:inherit}
+[hidden]{display:none!important}#w header{position:sticky;top:0;z-index:2;background:#0f2b31;display:flex;align-items:center;gap:6px;margin:0 -20px;padding:8px 20px 10px 8px}#w header h2{flex:1;margin:0;font-size:24px;line-height:1.15}#w header small{color:#a9c4c4;font-size:15px;white-space:nowrap}
+.zr{width:48px;height:48px;border:0;background:none;color:inherit;display:grid;place-items:center}.zr svg{width:26px;height:26px;margin:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#such{position:static;opacity:1;inset:auto;width:100%;min-height:50px;border:0;border-radius:14px;background:#f3f7f2;color:#10282e;font:inherit;font-size:16px;padding:0 16px;margin:0 0 12px}#such:focus-visible{outline:3px solid #ffd05c}
+#vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:120px}#vg button,.wahl button{border:0;font:inherit;color:inherit;background:#1a4149;border-radius:14px;cursor:pointer}#vg button{padding:12px 4px 10px;font-size:14px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}#vg img{display:block;width:58px;height:38px;object-fit:contain;margin:0 auto 7px}#vg i{display:grid;place-items:center;width:58px;height:38px;margin:0 auto 7px;font:700 26px/1 inherit;font-style:normal;font-size:28px;color:#ffd05c}
+[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffd05c}.wahl{display:grid;gap:8px;margin-bottom:22px}.wahl button{text-align:left;padding:14px 16px;min-height:64px}.wahl b{display:block;font-size:18px}.wahl small{color:#a9c4c4;font-size:14px}.drei{grid-template-columns:repeat(3,minmax(0,1fr))}.drei button{text-align:center;padding:12px 4px}#w h3{font-size:18px;margin:4px 0 10px}.pl{padding-bottom:110px}
+#fuss{position:fixed;left:0;right:0;bottom:0;background:#0f2b31;border-top:1px solid #28565f;padding:10px 20px max(12px,env(safe-area-inset-bottom))}#fuss>div{width:min(100%,420px);margin:auto}#fuss p{margin:0 0 8px;font-size:14px;color:#a9c4c4;min-height:20px}#fuss .g{margin:0;min-height:56px;padding:14px}
 </style>
 </head>
-<body><main>
+<body><main id="h">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="60 70 392 410" aria-hidden="true">
 <path d="M256 262 436 352 256 442 76 352Z" fill="#4f7a45"/><path d="M76 352 256 442V468L76 378Z" fill="#6b4a2b"/><path d="M436 352 256 442V468L436 378Z" fill="#523820"/>
 <path d="M166 352V214h34v26h38v-26h36v26h38v-26h34v138l-90 45Z" fill="#e8dfc6"/><path d="M256 397 346 352V214h-34v26h-38v-26h-18Z" fill="#cdbf9b"/>
 <path d="M232 385v-52a24 24 0 0 1 48 0v52l-24 12Z" fill="#3a2a1a"/><rect x="250" y="84" width="12" height="134" fill="#3a2a1a"/><path d="M262 90 366 124 262 158Z" fill="#d9a441"/></svg><h1>Freeciv</h1>
 <a id="resume" class="g" hidden>Weiterspielen</a>
-<form id="f">
-<fieldset><legend>Gegner</legend><label><input type="radio" name="gegner" value="2"><span>2</span></label><label><input type="radio" name="gegner" value="4" checked><span>4</span></label><label><input type="radio" name="gegner" value="7"><span>7</span></label></fieldset>
-<fieldset><legend>Karte</legend><label><input type="radio" name="karte" value="2"><span>Klein</span></label><label><input type="radio" name="karte" value="4" checked><span>Mittel</span></label><label><input type="radio" name="karte" value="8"><span>Groß</span></label></fieldset>
-<fieldset><legend>Schwierigkeit</legend><label><input type="radio" name="stufe" value="novice"><span>Leicht</span></label><label><input type="radio" name="stufe" value="easy" checked><span>Mittel</span></label><label><input type="radio" name="stufe" value="hard"><span>Schwer</span></label></fieldset>
 <button class="g" id="neu">Neue Partie</button>
-</form>
 <section id="s" hidden><h2>Gespeicherte Spiele</h2><ul id="l"></ul></section>
 <footer>Freie Software auf Basis von <a href="https://github.com/freeciv/freeciv-web">Freeciv-web</a>, <a href="/docs/LICENSE.txt">AGPL&nbsp;v3</a>. <a href="https://github.com/davefit/freeciv-mobil">Quellcode</a></footer>
+</main>
+<main id="w" hidden>
+<header><button class="zr" id="zurueck" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="wt"></h2><small id="ws"></small></header>
+<section data-s="0"><input id="such" type="search" placeholder="Volk suchen, zum Beispiel Bayern" autocomplete="off"><div id="vg"></div></section>
+<section data-s="1" class="pl" hidden><h3>Größe</h3><div class="wahl drei" data-k="karte"></div><h3>Landschaft</h3><div class="wahl" data-k="land"></div></section>
+<section data-s="2" class="pl" hidden><h3>Anzahl</h3><div class="wahl drei" data-k="gegner"></div><h3>Schwierigkeit</h3><div class="wahl" data-k="stufe"></div></section>
+<div id="fuss"><div><p id="wi"></p><button class="g" id="vor">Weiter</button></div></div>
 </main>
 <script>
 {
   const lies = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, name = lies("n_name") || "spieler";
-  document.getElementById("f").onsubmit = e => { e.preventDefault(); location.href = "/webclient/?action=new&type=singleplayer&" + new URLSearchParams(new FormData(e.target)); };
+const $ = i => document.getElementById(i);
+  // ---- Neue Partie in drei Schritten
+  const W = {
+    karte: [["2", "Klein", "Kurz"], ["4", "Mittel", "Ausgewogen"], ["8", "Groß", "Lang"]],
+    land: [["misch", "Gemischt", "Mehrere Landmassen, der übliche Mix"], ["kontinent", "Viel Land", "Große Kontinente, frühe Nachbarn"], ["inseln", "Inseln", "Jeder auf seiner Insel, Schiffe werden wichtig"]],
+    gegner: [["2", "2", "Ruhig"], ["4", "4", "Normal"], ["7", "7", "Eng"]],
+    stufe: [["novice", "Leicht", "Zum Kennenlernen"], ["easy", "Mittel", "Entspannt, aber sie wehren sich"], ["hard", "Schwer", "Für Erfahrene"]]
+  };
+  const T = ["Wähle dein Volk", "Wähle die Welt", "Wähle deine Gegner"];
+  let V = [], schritt = 0, w = { volk: "", karte: "4", land: "misch", gegner: "4", stufe: "novice" };
+  try { w = { ...w, ...JSON.parse(lies("n_wahl") || "{}") }; } catch (e) {}
+  const knopf = (an, html, tu) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", an); b.append(...html); b.onclick = tu; return b; };
+  const el = (t, x, a = {}) => Object.assign(document.createElement(t), { textContent: x }, a);
+  const volk = () => V.find(v => v.r === w.volk);
+  const rang = (v, q) => (v.n + " " + (v.s || "")).toLowerCase().split(" ").some(x => x.startsWith(q)) ? 1 : 0;
+  function voelker() {
+    const q = $("such").value.trim().toLowerCase(), l = q ? V.filter(v => v.n.toLowerCase().includes(q) || v.r.toLowerCase().includes(q) || v.e.toLowerCase().includes(q) || (v.s || "").toLowerCase().includes(q)).sort((a, b) => rang(b, q) - rang(a, q)).slice(0, 60) : V.filter(v => v.o).sort((a, b) => a.o - b.o);
+    const gew = volk(); if (!q && gew && !gew.o) l.unshift(gew);
+    const k = l.map(v => knopf(v.r === w.volk, [el("img", "", { src: "/images/flags/" + v.f + "-web.png", alt: "", loading: "lazy" }), v.n], () => { w.volk = v.r; zeig(); }));
+    if (!q) k.unshift(knopf(!w.volk, [el("i", "?"), "Zufall"], () => { w.volk = ""; zeig(); }));
+    $("vg").replaceChildren(...k); if (!k.length) $("vg").append(el("p", "Kein Volk gefunden."));
+  }
+  function zeig(oben) {
+    $("wt").textContent = T[schritt]; $("ws").textContent = "Schritt " + (schritt + 1) + " von 3";
+    document.querySelectorAll("#w section").forEach(s => s.hidden = +s.dataset.s !== schritt);
+    if (schritt === 0) voelker();
+    document.querySelectorAll(".wahl").forEach(d => d.replaceChildren(...W[d.dataset.k].map(([k, n, x]) => knopf(w[d.dataset.k] === k, [el("b", n), el("small", x)], () => { w[d.dataset.k] = k; zeig(); }))));
+    const v = volk(), n = k => W[k].find(x => x[0] === w[k])[1];
+    $("wi").textContent = schritt === 0 ? (v ? (v.t || "Du führst: " + v.n + (v.l ? ", Herrscher " + v.l : "")) : "Das Spiel wählt ein Volk für dich.") : (v ? v.n : "Zufälliges Volk") + ", Karte " + n("karte").toLowerCase() + (schritt === 2 ? ", " + w.gegner + " Gegner, " + n("stufe").toLowerCase() : ", " + n("land"));
+    $("vor").textContent = schritt === 2 ? "Spiel starten" : schritt === 0 ? (v ? "Weiter mit: " + v.n : "Weiter mit Zufall") : "Weiter";
+    if (oben) scrollTo(0, 0);
+  }
+  $("such").oninput = voelker;
+  $("neu").onclick = () => { schritt = 0; $("such").value = ""; $("h").hidden = true; $("w").hidden = false; zeig(true); if (!V.length) fetch("/app/voelker.json").then(r => r.json()).then(j => { V = j; zeig(); }); };
+  $("zurueck").onclick = () => { if (schritt) { schritt--; zeig(true); } else { $("w").hidden = true; $("h").hidden = false; scrollTo(0, 0); } };
+  $("vor").onclick = () => { if (schritt < 2) { schritt++; return zeig(true); } try { localStorage.setItem("n_wahl", JSON.stringify(w)); } catch (e) {} $("vor").disabled = true; $("vor").textContent = "Die Welt entsteht …"; location.href = "/webclient/?action=new&type=singleplayer&" + new URLSearchParams({ gegner: w.gegner, karte: w.karte, land: w.land, stufe: w.stufe, volk: w.volk }); };
+  addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
   const g = JSON.parse(lies("fcm_game") || "null");
   if (g) fetch("/alive/" + g.port).then(r => r.json()).then(s => { if (!s.alive) return; const a = document.getElementById("resume"); a.href = "/webclient/?action=hack&type=singleplayer&civserverport=" + g.port + "&username=" + encodeURIComponent(g.user); a.hidden = false; document.getElementById("neu").classList.add("z"); }).catch(() => {});
   fetch("/listsavegames?username=" + encodeURIComponent(name), { method: "POST" }).then(r => r.ok ? r.text() : "").then(t => {
