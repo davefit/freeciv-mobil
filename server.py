@@ -10,7 +10,7 @@ Ersetzt nginx, Tomcat, MariaDB, publite2 und freeciv-proxy des Originals:
 Abgeleitet von Freeciv-web (https://github.com/freeciv/freeciv-web).
 Lizenz: GNU AGPL v3 oder neuer, siehe LICENSE.txt.
 """
-import asyncio, hashlib, hmac, json, logging, os, re, secrets, socket, struct, subprocess, time
+import asyncio, hashlib, hmac, json, logging, os, re, secrets, socket, struct, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
 from tornado import web, websocket, httpserver
@@ -28,7 +28,8 @@ MAX_GAMES = int(os.environ.get("MAX_GAMES", "4"))
 KEEP_AUTOSAVES = int(os.environ.get("KEEP_AUTOSAVES", "15"))
 
 log = logging.getLogger("freeciv-mobil")
-games = {}          # Port -> Popen
+games = {}          # Port -> Popen, aelteste zuerst
+players = {}        # Port -> Zahl der verbundenen Browser
 SESSION = secrets.token_hex(32)
 SAVE_RE = re.compile(r"\.sav(\.(xz|zst|gz|bz2))?$")
 USER_RE = re.compile(r"[a-z][a-z0-9]{2,30}")
@@ -57,9 +58,27 @@ def free_port():
     raise RuntimeError("kein freier Port")
 
 
-async def start_game():
+async def make_room():
+    """Verlassene Partien beenden, aelteste zuerst. Der Autosave jeder Runde bleibt erhalten."""
+    for port in [p for p in running() if not players.get(p)]:
+        if len(running()) < MAX_GAMES:
+            return
+        proc = games[port]
+        log.info("Beende verlassene Partie auf Port %s", port)
+        proc.terminate()
+        for _ in range(30):
+            if proc.poll() is not None:
+                break
+            await asyncio.sleep(0.1)
+        else:
+            proc.kill()
+            await asyncio.sleep(0.1)
     if len(running()) >= MAX_GAMES:
         raise RuntimeError("Zu viele laufende Partien")
+
+
+async def start_game():
+    await make_room()
     port = free_port()
     (BASE / "logs").mkdir(exist_ok=True)
     env = dict(os.environ,
@@ -250,6 +269,8 @@ class Update(Base):
         text = out.decode("utf-8", "replace")
         log.info("Aktualisieren: %s", text.strip())
         self.write({"ok": proc.returncode == 0, "neu": "Already up to date" not in text})
+        if Path(__file__).read_bytes() != SOURCE:
+            asyncio.get_running_loop().call_later(0.5, restart)
 
 
 class Answer(Base):
@@ -279,6 +300,7 @@ class Static(web.StaticFileHandler):
 class Socket(websocket.WebSocketHandler):
     writer = None
     task = None
+    port = None
 
     def prepare(self):
         if PASSWORD and not self.get_signed_cookie("fc", max_age_days=30):
@@ -311,6 +333,8 @@ class Socket(websocket.WebSocketHandler):
             if not USER_RE.fullmatch(name) or port not in running():
                 return await self.refuse("Name ungueltig oder Partie nicht mehr aktiv.")
             reader, self.writer = await asyncio.open_connection("127.0.0.1", port)
+            self.port = port
+            players[port] = players.get(port, 0) + 1
             self.task = asyncio.create_task(self.pump(reader))
         data = message.encode()
         if len(data) + 3 > 65535:
@@ -341,10 +365,23 @@ class Socket(websocket.WebSocketHandler):
             self.close()
 
     def on_close(self):
+        if self.port is not None:
+            players[self.port] = max(0, players.get(self.port, 1) - 1)
         if self.writer:
             self.writer.close()
         if self.task:
             self.task.cancel()
+
+
+SOURCE = Path(__file__).read_bytes()
+
+
+def restart():
+    """Neuen Servercode laden. Laufende Partien enden, der Autosave bleibt."""
+    log.info("Neustart mit neuer Fassung")
+    for proc in games.values():
+        proc.terminate()
+    os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve())])
 
 
 def app():

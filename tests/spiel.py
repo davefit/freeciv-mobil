@@ -53,6 +53,7 @@ async def partie(engine, geraet, volk, name):
         await g.screenshot(path=f"bild-{name}-4.png")
         print("OK", name, stand)
     except Exception:
+        print("HAENGT", name, repr((await g.inner_text("body"))[:300]))
         await g.screenshot(path=f"bild-{name}-fehler.png")
         raise
     finally:

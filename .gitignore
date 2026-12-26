@@ -2,3 +2,5 @@ saves/
 logs/
 __pycache__/
 .env
+bild-*.png
+start.json

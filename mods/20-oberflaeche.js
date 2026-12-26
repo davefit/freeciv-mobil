@@ -215,7 +215,10 @@
     meldung(t, /\b(?:failed|lost|destroy\w*|captured?|killed|disorder|famine|war|barbarians?|died|pillaged?|can't|cannot|not)\b/i.test(x) ? "warn" : "", p.tile);
   };
   show_tech_gained_dialog = function (id) { malen(); if (forschtNicht()) setTimeout(function () { if (forschtNicht()) blatt("forschung"); }, 900); };
-  show_dialog_message = function (t, x) { blatt("text", { t: de(t), x: new DOMParser().parseFromString(String(x).replace(/<br>/g, "\n"), "text/html").body.textContent }); };
+  /* Klappt der Start nicht, nie stumm haengen bleiben. */
+  function startFehler(x) { var l = $id("n_laden"); if (l.hidden || $id("n_zurueck")) return; l.querySelector("p").textContent = x; l.querySelector("i").remove(); l.insertAdjacentHTML("beforeend", '<button id="n_nochmal">Noch einmal versuchen</button><button id="n_zurueck">Zur Startseite</button>'); $id("n_nochmal").onclick = function () { $(window).unbind("beforeunload"); location.reload(); }; $id("n_zurueck").onclick = function () { $(window).unbind("beforeunload"); location.href = "/"; }; }
+  setTimeout(function () { startFehler("Das dauert ungewöhnlich lange."); }, 75000);
+  show_dialog_message = function (t, x) { if (!$id("n_laden").hidden) return startFehler("Die Partie konnte nicht gestartet werden."); blatt("text", { t: de(t), x: new DOMParser().parseFromString(String(x).replace(/<br>/g, "\n"), "text/html").body.textContent }); };
   show_new_game_message = function () { clear_chatbox(); };
   show_city_dialog = function (c) { if (c && mine(c)) { blatt("stadt", c.id); } };
   show_tax_rates_dialog = function () { blatt("steuern"); };

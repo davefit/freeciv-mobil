@@ -49,7 +49,7 @@ h2{font-size:19px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li a{
 {
   const lies = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, name = lies("n_name") || "spieler";
 const $ = i => document.getElementById(i);
-  $("akt").onclick = async () => { const b = $("akt"); b.disabled = true; b.textContent = "Wird geladen …"; let t = "Hat nicht geklappt, später noch einmal versuchen"; try { const r = await (await fetch("/aktualisieren", { method: "POST", headers: { "X-Freeciv": "1" } })).json(); if (r.ok && r.neu) { b.textContent = "Neue Version geladen"; return setTimeout(() => location.reload(), 900); } if (r.ok) t = "Du hast schon die neueste Version"; } catch (e) {} b.textContent = t; b.disabled = false; };
+  $("akt").onclick = async () => { const b = $("akt"); b.disabled = true; b.textContent = "Wird geladen …"; let t = "Hat nicht geklappt, später noch einmal versuchen"; try { const r = await (await fetch("/aktualisieren", { method: "POST", headers: { "X-Freeciv": "1" } })).json(); if (r.ok && r.neu) { b.textContent = "Neue Version geladen"; return setTimeout(() => location.reload(), 3500); } if (r.ok) t = "Du hast schon die neueste Version"; } catch (e) {} b.textContent = t; b.disabled = false; };
   // ---- Neue Partie in drei Schritten
   const W = {
     karte: [["2", "Klein", "Kurz"], ["4", "Mittel", "Ausgewogen"], ["8", "Groß", "Lang"]],
