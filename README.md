@@ -63,7 +63,7 @@ Ohne Passwort kann jeder mitspielen, der die Adresse kennt. Deshalb vorher:
 - Keine Benutzerkonten, kein Mehrspieler-Verzeichnis, kein Spiel per E-Mail, keine Musik.
 - Nach einer Unterbrechung verbindet sich das Handy neu. Die Partie wartet eine Stunde auf dich
   (`IDLE_SECONDS`), danach bleibt der Autosave.
-- Befehlsleiste auch auf kleinen Bildschirmen.
+- Neue deutsche Oberfläche fürs Handy (`mods/20-oberflaeche.js` und `.css`). Die alte gibt es im Menü unter „Klassische Ansicht“.
 - Der Client lädt beim Spielen nichts von Google oder anderen fremden Servern.
 
 ## Lizenz

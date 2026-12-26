@@ -3,39 +3,49 @@
 <head>
 <meta charset="utf-8"><title>Freeciv</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d2b1f;color:#f2efe4;font:18px/1.45 system-ui,sans-serif}
-main{width:min(88vw,360px)} h1{font:700 2.4rem Georgia,serif;margin:0 0 .2em} p{margin:0 0 1.4em;color:#c9cdbd}
-a{display:block;padding:1em;margin:.7em 0;border-radius:10px;text-decoration:none;color:#f2efe4;background:#34493a}
-a[hidden]{display:none} a.main{background:#d9a441;color:#1d1a10;font-weight:700} footer{font-size:.8rem;margin-top:2em;color:#c9cdbd}
-footer a{display:inline;padding:0;background:none;text-decoration:underline;color:inherit}
-</style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Freeciv">
-<meta name="theme-color" content="#1d2b1f">
+<meta name="theme-color" content="#0f2b31">
 <link rel="apple-touch-icon" href="/app/icon-180.png">
 <link rel="icon" href="/app/icon-192.png">
 <link rel="manifest" crossorigin="use-credentials" href="/app/manifest.json">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0f2b31;color:#f3f7f2;font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{width:min(100%,460px);margin:auto;padding:0 20px 32px}svg{display:block;width:min(46vw,190px);margin:22px auto 8px}h1{font-size:46px;line-height:1;margin:0 0 20px;text-align:center}
+.g{display:block;width:100%;border:0;border-radius:16px;min-height:62px;padding:18px;font-family:inherit;font-size:19px;font-weight:700;text-align:center;text-decoration:none;background:#ffd05c;color:#1b1a10;margin:0 0 10px;cursor:pointer}
+.g[hidden]{display:none}.z{background:#28565f;color:#f3f7f2}fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1a4149;border-radius:14px;padding:4px}legend{float:left;grid-column:1/-1;padding:6px 10px 2px;color:#a9c4c4;font-size:15px}
+label{position:relative}input{position:absolute;opacity:0;inset:0}span{display:grid;place-items:center;min-height:46px;border-radius:11px}input:checked+span{background:#f3f7f2;color:#10282e;font-weight:700}input:focus-visible+span{outline:3px solid #ffd05c}
+h2{font-size:19px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li a{display:flex;justify-content:space-between;gap:10px;background:#1a4149;border-radius:12px;padding:14px;margin-bottom:6px;color:inherit;text-decoration:none}li small{color:#a9c4c4;font-size:14px;white-space:nowrap}footer{margin-top:28px;color:#a9c4c4;font-size:14px;text-align:center}footer a{color:inherit}
+</style>
 </head>
 <body><main>
-<h1>Freeciv</h1><p>Von der ersten Siedlung bis zum Raumschiff.</p>
-<a id="resume" class="main" hidden>Laufende Partie fortsetzen</a>
-<a class="main" href="/webclient/?action=new&type=singleplayer">Neue Partie</a>
-<a href="/webclient/?action=load&type=singleplayer">Spielstand laden</a>
-<footer>Freie Software auf Basis von <a href="https://github.com/freeciv/freeciv-web">Freeciv-web</a>, <a href="/docs/LICENSE.txt">AGPL&nbsp;v3</a></footer>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 70 392 410" aria-hidden="true">
+<path d="M256 262 436 352 256 442 76 352Z" fill="#4f7a45"/><path d="M76 352 256 442V468L76 378Z" fill="#6b4a2b"/><path d="M436 352 256 442V468L436 378Z" fill="#523820"/>
+<path d="M166 352V214h34v26h38v-26h36v26h38v-26h34v138l-90 45Z" fill="#e8dfc6"/><path d="M256 397 346 352V214h-34v26h-38v-26h-18Z" fill="#cdbf9b"/>
+<path d="M232 385v-52a24 24 0 0 1 48 0v52l-24 12Z" fill="#3a2a1a"/><rect x="250" y="84" width="12" height="134" fill="#3a2a1a"/><path d="M262 90 366 124 262 158Z" fill="#d9a441"/></svg><h1>Freeciv</h1>
+<a id="resume" class="g" hidden>Weiterspielen</a>
+<form id="f">
+<fieldset><legend>Gegner</legend><label><input type="radio" name="gegner" value="2"><span>2</span></label><label><input type="radio" name="gegner" value="4" checked><span>4</span></label><label><input type="radio" name="gegner" value="7"><span>7</span></label></fieldset>
+<fieldset><legend>Karte</legend><label><input type="radio" name="karte" value="2"><span>Klein</span></label><label><input type="radio" name="karte" value="4" checked><span>Mittel</span></label><label><input type="radio" name="karte" value="8"><span>Groß</span></label></fieldset>
+<fieldset><legend>Schwierigkeit</legend><label><input type="radio" name="stufe" value="novice"><span>Leicht</span></label><label><input type="radio" name="stufe" value="easy" checked><span>Mittel</span></label><label><input type="radio" name="stufe" value="hard"><span>Schwer</span></label></fieldset>
+<button class="g" id="neu">Neue Partie</button>
+</form>
+<section id="s" hidden><h2>Gespeicherte Spiele</h2><ul id="l"></ul></section>
+<footer>Freie Software auf Basis von <a href="https://github.com/freeciv/freeciv-web">Freeciv-web</a>, <a href="/docs/LICENSE.txt">AGPL&nbsp;v3</a>. <a href="https://github.com/davefit/freeciv-mobil">Quellcode</a></footer>
 </main>
 <script>
-try {
-  const g = JSON.parse(localStorage.getItem("fcm_game") || "null");
-  if (g) fetch("/alive/" + g.port).then(r => r.json()).then(s => {
-    if (!s.alive) return;
-    const a = document.getElementById("resume");
-    a.href = "/webclient/?action=hack&type=singleplayer&civserverport=" + g.port + "&username=" + encodeURIComponent(g.user);
-    a.hidden = false;
-  });
-} catch (e) {}
+{
+  const lies = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, name = lies("n_name") || "spieler";
+  document.getElementById("f").onsubmit = e => { e.preventDefault(); location.href = "/webclient/?action=new&type=singleplayer&" + new URLSearchParams(new FormData(e.target)); };
+  const g = JSON.parse(lies("fcm_game") || "null");
+  if (g) fetch("/alive/" + g.port).then(r => r.json()).then(s => { if (!s.alive) return; const a = document.getElementById("resume"); a.href = "/webclient/?action=hack&type=singleplayer&civserverport=" + g.port + "&username=" + encodeURIComponent(g.user); a.hidden = false; document.getElementById("neu").classList.add("z"); }).catch(() => {});
+  fetch("/listsavegames?username=" + encodeURIComponent(name), { method: "POST" }).then(r => r.ok ? r.text() : "").then(t => {
+    const l = t.split(";").filter(x => /T\d+/.test(x)).slice(0, 8), ul = document.getElementById("l"); document.getElementById("s").hidden = !l.length;
+    l.forEach(x => { const li = document.createElement("li"), a = document.createElement("a"), k = document.createElement("small"), r = /T0*(\d+)/.exec(x)[1]; a.href = "/webclient/?action=load&type=singleplayer&stand=" + encodeURIComponent(x); a.textContent = "Runde " + r; k.textContent = x.startsWith("auto") ? "automatisch" : "von dir gespeichert"; a.append(k); li.append(a); ul.append(li); });
+  }).catch(() => {});
+}
 </script>
 </body></html>
