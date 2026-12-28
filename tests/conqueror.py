@@ -127,6 +127,9 @@ class Conqueror(base.Partie):
                     self.zaehler["Technology for the victim's enemies"] += 1
                     await self.propose(nr, (self.ich, clause["ADVANCE"], gift))
 
+    def trade_partner(self, nr):
+        return nr != self.victim and super().trade_partner(nr)
+
     async def declare_war(self):
         state = self.beziehung.get(self.victim)
         if state == base.DS["WAR"]:
@@ -164,7 +167,19 @@ class Conqueror(base.Partie):
 
     async def strike(self, e, city):
         """Attack the city, or walk in when nobody defends it."""
-        if city.get("occupied", True) or any(o.get("tile") == city["tile"] for o in list(self.einheiten.values())):
+        key = ("strike", e["id"], city["id"], self.runde)
+        self.schlecht[key] += 1
+        if self.schlecht[key] == 2 and self.einheiten.get(e["id"], {}).get("movesleft") == e.get("movesleft"):
+            # Our order was ignored: note the situation once, then try to walk in
+            self.zaehler["Ignored strikes"] += 1
+            if self.zaehler["Ignored strikes"] <= 12:
+                there = [(self.name(self.utypen, o["type"]), o.get("owner")) for o in list(self.einheiten.values())
+                         if o.get("tile") == city["tile"]]
+                self.sag("IGNORED", self.name(self.utypen, e["type"]), "on", self.art(e["tile"]), "moves", e.get("movesleft"),
+                         "carried", e.get("transported"), "city", city.get("name"), "of", city["owner"], "war",
+                         self.beziehung.get(city["owner"]), "occupied", city.get("occupied"), "units", there)
+            await self.send(84, action_type=CONQUER, actor_id=e["id"], target_id=city["id"], sub_tgt_id=0, name="")
+        elif city.get("occupied", True) or any(o.get("tile") == city["tile"] for o in list(self.einheiten.values())):
             await self.send(84, action_type=ATTACK, actor_id=e["id"], target_id=city["tile"], sub_tgt_id=0, name="")
             self.zaehler["Attacks"] += 1
         else:
