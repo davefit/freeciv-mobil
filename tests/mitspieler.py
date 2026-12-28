@@ -67,6 +67,7 @@ class Partie:
         self.felder, self.einheiten, self.staedte, self.spieler = {}, {}, {}, {}
         self.utypen, self.bauten, self.techs, self.voelker, self.gelaende, self.regierung = {}, {}, {}, {}, {}, {}
         self.forschung = {}
+        self.treaties = 0                           # concluded, as reported by the server
         self.wege = {}
         self.bau = {}                               # Stadt -> (Art, Nummer, Schilde)
         self.schlecht = collections.Counter()       # (Siedler, Ziel) ohne Erfolg
@@ -174,6 +175,7 @@ class Partie:
                 f.set_result(p)
         elif n in (25, 28, 27):
             self.meldungen.append((self.runde, p.get("message", "")))
+            self.treaties += "was agreed upon" in p.get("message", "")
             self.log.write(f"[{self.runde:>3}] > {p.get('message', '')}\n")
         elif n == 96:
             self.vertrag[p["counterpart"]] = []
@@ -380,6 +382,62 @@ class Partie:
                 await asyncio.sleep(0.08)
                 await self.send(97, counterpart=nr)
 
+    def trade_partner(self, nr):
+        """Nations we are willing to strengthen with our knowledge."""
+        return self.beziehung.get(nr) not in (None, DS["WAR"], DS["NO_CONTACT"])
+
+    async def offer(self, nr, *clauses):
+        """Propose one treaty; True when the other side agreed. Clauses: (giver, type, value)."""
+        before = self.treaties
+        await self.send(95, counterpart=nr)
+        for giver, kind, value in clauses:
+            await self.send(99, counterpart=nr, giver=giver, type=kind, value=value)
+        await self.send(103, counterpart=nr)
+        for _ in range(20):                         # the confirmation takes a moment
+            await asyncio.sleep(0.02)
+            if self.treaties > before:
+                return True
+        await self.send(97, counterpart=nr)
+        return self.treaties > before
+
+    async def trade(self):
+        """Swap technology with everybody who is not an enemy. Embassies show what the others know."""
+        if self.runde % 4 or os.environ.get("TRADE") == "0":
+            return
+        me, adv = self.ich, CLAUSE["ADVANCE"]
+        value = lambda i: self.techs[i].get("num_reqs", 0)
+        for nr in list(self.beziehung):
+            if not self.trade_partner(nr) or not self.spieler.get(nr, {}).get("is_alive"):
+                continue
+            for _ in range(4):
+                mine, theirs = (self.forschung.get(k, {}).get("inventions", []) for k in (me, nr))
+                state = lambda inv, i: int(inv[i]) if i < len(inv) else 0       # 2 known, 1 could learn it now
+                if not any(state(theirs, i) == 2 for i in self.techs if value(i) > 0):
+                    # Nobody gives an embassy for free, but at peace one of our technologies pays for it
+                    known = sorted((i for i in self.techs if state(mine, i) == 2 and value(i) > 0), key=value)
+                    if self.beziehung[nr] not in (DS["PEACE"], DS["ALLIANCE"]):
+                        break
+                    for gift in known[::-1][:4]:
+                        if await self.offer(nr, (nr, CLAUSE["EMBASSY"], 0), (me, adv, gift)):
+                            self.zaehler["Embassies bought"] += 1
+                            break
+                    await asyncio.sleep(0.05)
+                    break
+                want = sorted((i for i in self.techs if state(theirs, i) == 2 and state(mine, i) == 1), key=value)
+                give = sorted((i for i in self.techs if state(mine, i) == 2 and state(theirs, i) == 1), key=value)
+                if not want or not give:
+                    break
+                deals = [[(nr, adv, want[0]), (me, adv, give[-1])]]
+                if len(give) > 1:
+                    deals.append(deals[0] + [(me, adv, give[-2])])
+                for deal in deals:
+                    if await self.offer(nr, *deal):
+                        self.zaehler["Technologies swapped"] += 1
+                        break
+                else:
+                    break
+                await asyncio.sleep(0.05)
+
     def best_city(self):
         """The own city with the highest production."""
         own = [s for s in self.meine(self.staedte) if s.get("surplus")]
@@ -526,7 +584,7 @@ class Partie:
             await asyncio.sleep(0.03)
         if self.runde == 1 or self.runde % TAKT == 0:
             await self.fragen()
-        for teil in (self.verwalten, self.verhandeln, self.ziehen, self.bauen):
+        for teil in (self.verwalten, self.verhandeln, self.trade, self.ziehen, self.bauen):
             try:
                 await teil()
             except websockets.ConnectionClosed:
