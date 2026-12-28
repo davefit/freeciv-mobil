@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Arab")
 plural = _("?plural:Arabs")
-groups = "Medieval", "Asian", "African", "Core"
+groups = "Medieval", "Asian", "African", "Core", "Klassisch"
 legend = _("The Arab/Islamic civilization of 622 to 1495 CE.")
 
 leaders = {

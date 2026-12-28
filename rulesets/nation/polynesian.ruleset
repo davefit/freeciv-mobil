@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Polynesian")
 plural = _("?plural:Polynesians")
-groups = "Oceanian", "Core"
+groups = "Oceanian", "Core", "Klassisch"
 legend = _("Polynesian culture stretches from Hawaii to New Zealand to\
  Easter Island and covers all the islands in between.")
 

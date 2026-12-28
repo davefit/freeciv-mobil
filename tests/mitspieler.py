@@ -7,6 +7,7 @@ Umgebungsvariablen: ADRESSE, MODELL (leer = ohne Modell), RUNDEN, STUFE, VOLK, T
 import asyncio, collections, json, os, sys, time, traceback, urllib.request
 from pathlib import Path
 import websockets
+import learning
 
 ADRESSE = os.environ.get("ADRESSE", "http://localhost:8080")
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
@@ -16,6 +17,14 @@ STUFE = os.environ.get("STUFE", "normal")
 VOLK = os.environ.get("VOLK", "German")
 TAKT = int(os.environ.get("TAKT", "20"))            # Gemma alle TAKT Runden fragen
 HAENGT_NACH = int(os.environ.get("HAENGT_NACH", "180"))
+SEED = os.environ.get("SEED", "")                   # same map and luck for a fair comparison
+PARAMS = {**learning.load()["best"], **json.loads(os.environ.get("PARAMS", "{}"))}
+MAX_RATE = {"Despotism": 60, "Tribal": 60, "Monarchy": 70, "Communism": 80, "Republic": 80, "Democracy": 90}
+GOVERNMENTS = ["Communism", "Republic", "Monarchy"]  # best first; democracy falls into anarchy too often
+WONDERS = ["Temple of Artemis", "Pyramids", "Great Library", "Hanging Gardens", "Marco Polo's Embassy",
+           "Michelangelo's Chapel", "Leonardo's Workshop", "Sun Tzu's War Academy", "Copernicus' Observatory",
+           "Isaac Newton's College", "J.S. Bach's Cathedral", "Adam Smith's Trading Co.", "Darwin's Voyage",
+           "Hoover Dam", "A.Smith's Trading Co.", "King Richard's Crusade", "Statue of Zeus", "Colossus"]
 AUS = Path(sys.argv[1] if len(sys.argv) > 1 else "partie").resolve()
 
 EINHEIT, GEBAEUDE = 61, 20                          # VUT_UTYPE, VUT_IMPROVEMENT
@@ -36,9 +45,9 @@ VERTEIDIGER = ("Warriors", "Phalanx", "Pikemen", "Musketeers", "Alpine Troops", 
 DANACH = ["Temple", "Library", "Marketplace", "City Walls", "Aqueduct", "Aqueduct, Lake", "Aqueduct, River",
           "Harbor", "Harbour", "Colosseum", "University", "Bank", "Sewer System", "Factory", "Courthouse",
           "Cathedral", "Stock Exchange", "Supermarket", "Research Lab", "Power Plant", "Hydro Plant"]
-FORSCHUNG = ["Bronze Working", "Alphabet", "Pottery", "Monarchy", "Currency", "Writing", "Trade", "Philosophy",
-             "Sanitation", "Invention", "Theory of Gravity", "Railroad", "Electricity", "Industrialization",
-             "Conscription", "The Corporation", "Refrigeration", "Electronics", "Computers", "Space Flight",
+FORSCHUNG = ["Bronze Working", "Alphabet", "Ceremonial Burial", "The Republic", "Currency", "Trade", "Philosophy", "Construction",
+             "Monarchy", "Sanitation", "Invention", "Theory of Gravity", "Railroad", "Electricity", "Industrialization",
+             "Communism", "Conscription", "The Corporation", "Refrigeration", "Electronics", "Computers", "Space Flight",
              "Plastics", "Superconductors", "Fusion Power"]
 
 
@@ -63,9 +72,10 @@ class Partie:
         self.schlecht = collections.Counter()       # (Siedler, Ziel) ohne Erfolg
         self.los = asyncio.Event()
         self.ende = asyncio.Event()
+        self.over = asyncio.Event()                 # the server reported the end of the whole game
         self.endstand = []
         self.fokus, self.grund = "expansion", "Start"
-        self.luxus, self.gold_alt, self.steuer = 0, 50, 40
+        self.luxus, self.gold_alt, self.steuer = 0, 50, PARAMS["tax_start"]
         self.beziehung = {}                         # Spieler -> DS_*
         self.vertrag = collections.defaultdict(list)
         self.zaehler = collections.Counter()
@@ -179,6 +189,7 @@ class Partie:
                 await self.send(97, counterpart=p["counterpart"])
         elif n == 12:
             self.sag("SPIELENDE gemeldet")
+            self.over.set()
             self.ende.set()
             self.los.set()
         elif n == 223:
@@ -237,7 +248,7 @@ class Partie:
         art = self.art(t)
         if art in (None, "Ocean", "Deep Ocean", "Lake", "Glacier", "Mountains", "Inaccessible"):
             return -1
-        if any(self.abstand(t, s["tile"]) < 4 for s in self.staedte.values() if "tile" in s):
+        if any(self.abstand(t, s["tile"]) < PARAMS["city_distance"] for s in self.staedte.values() if "tile" in s):
             return -1
         besitzer = self.felder[t].get("owner")
         if besitzer is not None and besitzer < 255 and besitzer != self.ich:
@@ -346,7 +357,7 @@ class Partie:
 
     def soll_wachen(self, tile):
         chef = self.fuehrer()
-        return (FOKUS[self.fokus]["wachen"] + (self.runde > 60) + (self.runde > 160)
+        return (PARAMS["guards"] + (self.runde > PARAMS["second_guard_turn"]) + (self.runde > PARAMS["third_guard_turn"])
                 + min(2, self.bedroht(tile)) + (3 if chef and chef["tile"] == tile and self.runde > 25 else 0))
 
     def unruhe(self, s):
@@ -369,27 +380,44 @@ class Partie:
                 await asyncio.sleep(0.08)
                 await self.send(97, counterpart=nr)
 
+    def best_city(self):
+        """The own city with the highest production."""
+        own = [s for s in self.meine(self.staedte) if s.get("surplus")]
+        return max(own, key=lambda s: (s["surplus"][1], -s["id"]))["id"] if own else None
+
     def waehle_bau(self, s, wachen, siedler, arbeiter):
         kann_e = {self.name(self.utypen, i): i for i in self.utypen if bit(s.get("can_build_unit"), i)}
         kann_g = {self.name(self.bauten, i): i for i in self.bauten if bit(s.get("can_build_improvement"), i)}
         hat = {self.name(self.bauten, i) for i in self.bauten if bit(s.get("improvements"), i)}
-        plan, staedte = FOKUS[self.fokus], len(self.meine(self.staedte))
+        staedte = len(self.meine(self.staedte))
         krieger = [i for n, i in kann_e.items() if n in VERTEIDIGER]
         if wachen < self.soll_wachen(s["tile"]) and krieger:
             return EINHEIT, max(krieger, key=lambda i: self.utypen[i].get("defense_strength", 0))
-        if "Settlers" in kann_e and s.get("size", 1) >= 2 and staedte + siedler < plan["ziel"] and siedler < 3:
+        # Also in cities of size 1: they collect production while they grow
+        if "Settlers" in kann_e and staedte + siedler < PARAMS["city_target"] and siedler < PARAMS["settlers_at_once"]:
             return EINHEIT, kann_e["Settlers"]
         for n in ("Engineers", "Workers"):
-            if n in kann_e and arbeiter < max(1, staedte * 2 // 3):
+            if n in kann_e and arbeiter < max(1, staedte * PARAMS["workers_per_city"]):
                 return EINHEIT, kann_e[n]
         ruhe = ["Temple", "Marketplace", "Colosseum", "Michelangelo's Chapel", "Cathedral"] if self.unruhe(s) else []
-        arm = self.spieler.get(self.ich, {}).get("gold", 0) < 45 and self.runde > 60
+        ich = self.spieler.get(self.ich, {})
+        arm = ich.get("gold", 0) < PARAMS["poor_below"] and ich.get("expected_income", 0) < 0
+        # Grow first: without an aqueduct the city stops at size 8, without a sewer at 16
+        size = s.get("size", 1)
+        grow = [n for n in DANACH if n.startswith("Aqueduct")] if 7 <= size < 9 else ["Sewer System"] if size >= 15 else []
+        if not arm and self.runde >= PARAMS["wonders_from"] and s["id"] == self.best_city() and not grow:
+            wonder = next((n for n in WONDERS if n in kann_g), None)
+            if wonder and "Library" in hat:
+                return GEBAEUDE, kann_g[wonder]
         chef = self.fuehrer()
-        schutz = ["City Walls", "Coastal Defense"] if self.runde > 80 or chef and chef["tile"] == s["tile"] else []
+        schutz = ["City Walls"] if self.bedroht(s["tile"]) > 1 or chef and chef["tile"] == s["tile"] else []
         if arm and not ruhe:                        # Unterhalt sparen, lieber Geld machen
             return (GEBAEUDE, kann_g["Coinage"]) if "Coinage" in kann_g else None
-        for n in ruhe + schutz + ["Temple", "Library", "Marketplace"] + BAUTEN[self.fokus] + DANACH:
-            if n in kann_g and n not in hat:
+        # Buildings cost gold every turn, a tiny city does not earn that back
+        small = {"Temple": 4, "Library": 3, "Marketplace": 5, "Barracks": 99, "City Walls": 3}
+        early = {n for n, need in small.items() if size < need and n not in ruhe + schutz}
+        for n in ruhe + grow + schutz + ["Temple", "Library", "Marketplace"] + BAUTEN[self.fokus] + DANACH:
+            if n in kann_g and n not in hat and n not in early and (size >= 5 or n in small or n in ruhe + grow):
                 return GEBAEUDE, kann_g[n]
         for n in ("Coinage",):
             if n in kann_g:
@@ -420,7 +448,8 @@ class Partie:
                     arbeiter += self.name(self.utypen, wahl[1]) in ("Workers", "Engineers")
             self.bau[s["id"]] = (*jetzt, s.get("shield_stock", 0))
             preis = s.get("buy_cost", 0)
-            if not muenzen and 0 < preis <= gold - (5 if not_stand else 80) and s.get("shield_stock", 0) > 0 and not s.get("did_buy"):
+            if not muenzen and 0 < preis <= gold - (5 if not_stand else PARAMS["gold_reserve"]) and s.get("shield_stock", 0) > 0 and not s.get("did_buy") and not (
+                    jetzt[0] == EINHEIT and self.name(self.utypen, jetzt[1]) == "Settlers" and s.get("size", 1) < 2):
                 await self.send(34, city_id=s["id"])
                 self.bau[s["id"]] = (*jetzt, 1 << 30)
                 gold -= preis
@@ -436,21 +465,24 @@ class Partie:
             if offen:
                 await self.send(55, tech=nr[offen[0]])
         ich = self.spieler.get(self.ich, {})
-        for form in ("Communism",) if t.get("Communism") == 2 or t.get("Philosophy") == 2 and t.get("Industrialization") == 2 else ("Monarchy",):
-            gid = next((i for i, g in self.regierung.items() if self.name(self.regierung, i) == form), None)
-            if t.get("Monarchy") == 2 and gid is not None and ich.get("government") != gid and self.runde % 5 == 0:
-                await self.send(54, government=gid)
+        needs = {"Republic": "The Republic"}
+        form = next((g for g in GOVERNMENTS if t.get(needs.get(g, g)) == 2), None)
+        now = self.name(self.regierung, ich.get("government"))
+        gid = next((i for i in self.regierung if self.name(self.regierung, i) == form), None)
+        if gid is not None and now not in (form, "Anarchy") and self.runde % 5 == 0:
+            await self.send(54, government=gid)
         # Regler nachfuehren: Luxus gegen Aufstaende, Steuern gegen Geldnot
         staedte, gold = self.meine(self.staedte), ich.get("gold", 0)
         unruhig = sum(self.unruhe(s) for s in staedte)
         if self.runde % 3 == 0:
             self.luxus = min(40, self.luxus + 10) if unruhig > len(staedte) // 8 else max(0, self.luxus - 10)
-            if gold < 45 or gold < self.gold_alt - 10 and gold < 60:
-                self.steuer = min(60, self.steuer + 10)
-            elif gold > 90:
-                self.steuer = max(30, self.steuer - 10)
+            income = ich.get("expected_income", 0)
+            if gold < PARAMS["gold_reserve"] and income < 3 or income < 0 and gold < -20 * income:
+                self.steuer = min(80, self.steuer + 10)
+            elif income > 3 and gold > PARAMS["gold_reserve"]:
+                self.steuer = max(10, self.steuer - 10)
             self.gold_alt = gold
-        grenze = 60
+        grenze = MAX_RATE.get(now, 60)
         lux = min(self.luxus, grenze)
         steuer = min(max(self.steuer, 100 - grenze - lux), grenze, 100 - lux)
         rate = (steuer, lux, 100 - lux - steuer)
@@ -512,6 +544,32 @@ class Partie:
                      f"Regler {ich.get('tax')}/{ich.get('luxury')}/{ich.get('science')}")
         await self.send(52, turn=self.runde)
 
+    def learn(self, port):
+        """After a lost game: review the recorded statistics and write down the lessons.
+
+        Fair play: the statistics show hidden information about the rivals. They are only read
+        when the game is over, and only if it was lost. A win is noted without looking at them.
+        """
+        if not self.over.is_set():
+            return self.sag("No review: the game is still running")
+        scores = {p["player_id"]: p.get("score", 0) for p in self.endstand}
+        others = [v for k, v in scores.items() if k != self.ich]
+        # From the public final scores, so it is known after a win as well
+        fitness = round(scores.get(self.ich, 0) * len(others) / max(1, sum(others)), 3) if others else 0
+        if scores and scores.get(self.ich, 0) > max(others, default=0) and not self.zaehler["Niederlage"]:
+            result = {"params": PARAMS, "seed": SEED, "won": True, "score": scores.get(self.ich, 0), "fitness": fitness, "lessons": []}
+            (AUS / "result.json").write_text(json.dumps(result, indent=1), "utf-8")
+            return self.sag("Won, no review needed")
+        try:
+            stats = json.loads(urllib.request.urlopen(f"{ADRESSE}/statistik/{port}", timeout=20).read())
+            result = {"params": PARAMS, "seed": SEED, "won": False, "score": scores.get(self.ich, 0), "fitness": fitness, "review": learning.review(stats)}
+            result["lessons"] = learning.lessons(result["review"], PARAMS)
+            (AUS / "result.json").write_text(json.dumps(result, indent=1), "utf-8")
+            self.sag("Review:", result["review"])
+            self.sag("Lessons:", "; ".join(sorted({reason for reason, _, _ in result["lessons"]})) or "none")
+        except Exception as e:
+            self.sag("No review possible:", repr(e)[:200])
+
     # ------------------------------------------------------------ Ablauf
     async def spielen(self):
         beginn = time.time()
@@ -521,7 +579,7 @@ class Partie:
         self.sag("Partie auf Port", port)
         async with websockets.connect(f"{ADRESSE.replace('http', 'ws', 1)}/civsocket/{port}",
                                       max_size=None, ping_interval=None) as self.ws:
-            await self.send(4, username="gemma", capability="+Freeciv.Web.Devel-3.3", version_label="-dev",
+            await self.send(4, username="civplayerone", capability="+Freeciv.Web.Devel-3.3", version_label="-dev",
                             major_version=3, minor_version=1, patch_version=90, port=port, password=None)
             leser = asyncio.create_task(self.lesen())
             for _ in range(100):
@@ -529,11 +587,12 @@ class Partie:
                     break
                 await asyncio.sleep(0.1)
             await asyncio.sleep(1)
-            for b in ("/set aifill 5", f"/set endturn {RUNDEN}", f"/{STUFE}"):
+            seeds = (f"/set mapseed {SEED}", f"/set gameseed {SEED}") if SEED else ()
+            for b in ("/set aifill 5", f"/set endturn {RUNDEN}", f"/{STUFE}", *seeds):
                 await self.chat(b)
             volk = next((n for n in self.voelker.values() if n.get("rule_name") == VOLK), None)
             if volk:
-                await self.send(10, player_no=self.ich, nation_no=volk["id"], is_male=True, name="Gemma",
+                await self.send(10, player_no=self.ich, nation_no=volk["id"], is_male=True, name="CivPlayerOne",
                                 style=volk["style"])
             await asyncio.sleep(1)
             self.los.clear()
@@ -551,9 +610,15 @@ class Partie:
                         await self.zug()
                     except websockets.ConnectionClosed:
                         break
+            if self.zaehler["Niederlage"] and not self.over.is_set():
+                try:                                # the others play on without us, wait for the real end
+                    await asyncio.wait_for(self.over.wait(), 1800)
+                except asyncio.TimeoutError:
+                    pass
             await asyncio.sleep(2)
             leser.cancel()
         fertig = bool(self.zaehler[12])
+        self.learn(port)
         self.sag(f"{'PARTIE BEENDET' if fertig else 'NIEDERLAGE' if self.zaehler['Niederlage'] else 'ABGEBROCHEN'} in Runde {self.runde} nach {time.time() - beginn:.0f} s")
         for p in sorted(self.endstand, key=lambda p: -p.get("score", 0)):
             sp = self.spieler.get(p["player_id"], {})

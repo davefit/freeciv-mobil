@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Viking")
 plural = _("?plural:Vikings")
-groups = "Medieval", "European", "Core"
+groups = "Medieval", "European", "Core", "Klassisch"
 legend = _("The Vikings raided and traded along the coasts of Europe\
  between 800 CE and 1100 CE. Viking raiders eventually became the rulers\
  of Normandy, Russia, and a short-lived kingdom in Sicily.")

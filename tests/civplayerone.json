@@ -1,0 +1,83 @@
+{
+ "best": {
+  "city_target": 21,
+  "city_distance": 3,
+  "settlers_at_once": 4,
+  "guards": 1,
+  "second_guard_turn": 90,
+  "third_guard_turn": 220,
+  "gold_reserve": 25,
+  "poor_below": 15,
+  "workers_per_city": 0.6,
+  "tax_start": 20,
+  "wonders_from": 100
+ },
+ "fitness": 0.781,
+ "games": [
+  {
+   "maps": [
+    974339,
+    655453
+   ],
+   "best": 0.575,
+   "trial": 0.814,
+   "kept": true,
+   "reasons": [
+    "trying something new"
+   ],
+   "changed": {
+    "gold_reserve": [
+     40,
+     25
+    ],
+    "tax_start": [
+     40,
+     30
+    ]
+   }
+  },
+  {
+   "maps": [
+    898211,
+    486500
+   ],
+   "best": 0.72,
+   "trial": 0.768,
+   "kept": true,
+   "reasons": [
+    "fell behind in research",
+    "too few cities at the end"
+   ],
+   "changed": {
+    "city_target": [
+     18,
+     21
+    ],
+    "tax_start": [
+     30,
+     20
+    ]
+   }
+  },
+  {
+   "maps": [
+    900536,
+    803512
+   ],
+   "best": 0.781,
+   "trial": 0.805,
+   "kept": false,
+   "reasons": [
+    "too few cities at the end"
+   ],
+   "changed": {
+    "city_target": [
+     21,
+     24
+    ]
+   },
+   "note": "own score did not improve (121 -> 119, 97 -> 91), a rival had a civil war"
+  }
+ ],
+ "pending": []
+}

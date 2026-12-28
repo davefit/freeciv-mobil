@@ -2,7 +2,7 @@
 
 name   = _("Assyrian")
 plural = _("?plural:Assyrians")
-groups = "Ancient", "Asian"
+groups = "Ancient", "Asian", "Klassisch"
 legend = _("Assyria was an empire in northern Mesopotamia, named after its\
  capital Ashur.")
 

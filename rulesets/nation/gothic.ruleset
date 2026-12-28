@@ -2,7 +2,7 @@
 
 name   = _("Gothic")
 plural = _("?plural:Goths")
-groups = "Ancient", "European"
+groups = "Ancient", "European", "Klassisch"
 legend = _("The Goths were an East Germanic people who originated in what\
  is now Poland or possibly in Scandinavia. They dominated Southeastern\
  Europe in the fourth century CE. The Goths played a major role in the\

@@ -69,6 +69,8 @@ Ohne Passwort kann jeder mitspielen, der die Adresse kennt. Deshalb vorher:
   Beendete Partien stehen in der Ruhmeshalle auf der Startseite. Die Daten schreibt `config/chronik.lua`,
   abgelegt werden sie unter `saves/_statistik`.
 - Neue Partien beginnen ohne Anführer (`startunits` in `config/game.serv`). Scheidet dein Volk aus, spielen die anderen Völker die Partie bis Runde 400 zu Ende (`END_TURN`, mindestens
+- Zur Auswahl stehen 40 Völker: die aus dem ersten Civilization und weitere alte Völker (Gruppe `Klassisch` in `rulesets/nation/`).
+- Zwei eigene Computerspieler zum Testen: `tests/mitspieler.py` (CivPlayerOne, baut auf) und `tests/conqueror.py` (CivConqueror, erobert). `tests/training.py` lässt CivPlayerOne aus verlorenen Partien lernen, das Gelernte steht in `tests/civplayerone.json`.
   aber 50 weitere Runden).
 - Neue deutsche Oberfläche fürs Handy (`mods/20-oberflaeche.js` und `.css`). Die alte gibt es im Menü unter „Klassische Ansicht“.
 - Der Client lädt beim Spielen nichts von Google oder anderen fremden Servern.

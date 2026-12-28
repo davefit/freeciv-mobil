@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Ethiopian")
 plural = _("?plural:Ethiopians")
-groups = "African", "Modern", "Core"
+groups = "African", "Modern", "Core", "Klassisch"
 legend = _("Ethiopia is the oldest nation in Africa and the only one to\
  remain independent during European colonialism.")
 

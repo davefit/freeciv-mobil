@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Inca")
 plural = _("?plural:Incas")
-groups = "Medieval", "American", "Core"
+groups = "Medieval", "American", "Core", "Klassisch"
 
 legend = _("The Inca were an Amerind people of the Northern Andes who\
  conquered an empire stretching along the west coast of South America\

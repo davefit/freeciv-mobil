@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Aztec")
 plural = _("?plural:Aztecs")
-groups = "Medieval", "American", "Core"
+groups = "Medieval", "American", "Core", "Klassisch"
 legend = _("The Azteca, a Nahuatl speaking people from the Sonoran desert,\
  seized control of the Toltec-derived civilizations of Central Mexico\
  during the 15th century, reviving the practice of human sacrifice.\

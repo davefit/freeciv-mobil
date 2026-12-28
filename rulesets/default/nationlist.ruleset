@@ -45,6 +45,13 @@ variety, but not all of these may have been localized into languages other \
 than English.\
 ")
 
+; 40 Voelker: die 14 des ersten Civilization und bekannte alte Voelker.
+; Mitglied ist, wer in rulesets/nation/*.ruleset die Gruppe "Klassisch" hat.
+[nset_klassisch]
+name      = _("?nationset:Klassisch")
+rule_name = "klassisch"
+description = _("40 klassische und alte Voelker")
+
 ; Descriptions of nation groups
 ; These are more cosmetic than sets; they affect the "pick nation" dialog,
 ; random nation selection, and possibly ruleset behaviour.

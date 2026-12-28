@@ -2,7 +2,7 @@
 
 name   = _("Etruscan")
 plural = _("?plural:Etruscans")
-groups = "Ancient", "European"
+groups = "Ancient", "European", "Klassisch"
 legend = _("The Etruscans were an ancient civilization in Etruria, Italy,\
  known for their artistic achievements and building of necropolises.\
  Their language is only partly deciphered and their origins are still\

@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Greek")
 plural = _("?plural:Greeks")
-groups = "Ancient", "European", "Core"
+groups = "Ancient", "European", "Core", "Klassisch"
 legend = _("The ancient Greeks, between Mycenae and the Roman conquest.")
 
 leaders = {

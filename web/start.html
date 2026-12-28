@@ -67,8 +67,7 @@ const $ = i => document.getElementById(i);
   const volk = () => V.find(v => v.r === w.volk);
   const rang = (v, q) => (v.n + " " + (v.s || "")).toLowerCase().split(" ").some(x => x.startsWith(q)) ? 1 : 0;
   function voelker() {
-    const q = $("such").value.trim().toLowerCase(), l = q ? V.filter(v => v.n.toLowerCase().includes(q) || v.r.toLowerCase().includes(q) || v.e.toLowerCase().includes(q) || (v.s || "").toLowerCase().includes(q)).sort((a, b) => rang(b, q) - rang(a, q)).slice(0, 60) : V.filter(v => v.o).sort((a, b) => a.o - b.o);
-    const gew = volk(); if (!q && gew && !gew.o) l.unshift(gew);
+    const q = $("such").value.trim().toLowerCase(), l = q ? V.filter(v => v.n.toLowerCase().includes(q) || v.r.toLowerCase().includes(q) || v.e.toLowerCase().includes(q) || (v.s || "").toLowerCase().includes(q)).sort((a, b) => rang(b, q) - rang(a, q)).slice(0, 60) : V.slice().sort((a, b) => (a.o || 99) - (b.o || 99) || a.n.localeCompare(b.n, "de"));
     const k = l.map(v => knopf(v.r === w.volk, [el("img", "", { src: "/images/flags/" + v.f + "-web.png", alt: "", loading: "lazy" }), v.n], () => { w.volk = v.r; zeig(); }));
     if (!q) k.unshift(knopf(!w.volk, [el("i", "?"), "Zufall"], () => { w.volk = ""; zeig(); }));
     $("vg").replaceChildren(...k); if (!k.length) $("vg").append(el("p", "Kein Volk gefunden."));
@@ -85,7 +84,7 @@ const $ = i => document.getElementById(i);
   }
   $("such").oninput = voelker;
   $("ruhm").onclick = () => Statistik.halle();
-  $("neu").onclick = () => { schritt = 0; $("such").value = ""; $("h").hidden = true; $("w").hidden = false; zeig(true); if (!V.length) fetch("/app/voelker.json").then(r => r.json()).then(j => { V = j; zeig(); }); };
+  $("neu").onclick = () => { schritt = 0; $("such").value = ""; $("h").hidden = true; $("w").hidden = false; zeig(true); if (!V.length) fetch("/app/voelker.json").then(r => r.json()).then(j => { V = j.filter(v => v.k); if (!volk()) w.volk = ""; zeig(); }); };
   $("zurueck").onclick = () => { if (schritt) { schritt--; zeig(true); } else { $("w").hidden = true; $("h").hidden = false; scrollTo(0, 0); } };
   $("vor").onclick = () => { if (schritt < 2) { schritt++; return zeig(true); } try { localStorage.setItem("n_wahl", JSON.stringify(w)); } catch (e) {} $("vor").disabled = true; $("vor").textContent = "Die Welt entsteht …"; location.href = "/webclient/?action=new&type=singleplayer&" + new URLSearchParams({ gegner: w.gegner, karte: w.karte, land: w.land, stufe: w.stufe, volk: w.volk }); };
   addEventListener("pageshow", e => { if (e.persisted) location.reload(); });

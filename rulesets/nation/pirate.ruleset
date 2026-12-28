@@ -4,7 +4,7 @@ translation_domain = "freeciv-core"
 
 name   = _("Pirate")
 plural = _("?plural:Pirates")
-groups = "Core", "Barbarian"
+groups = "Core", "Barbarian", "Klassisch"
 legend = _("As long as honest men have sailed the seas, pirates have been a\
  scourge of them and of all coastal dwelling peoples.")
 

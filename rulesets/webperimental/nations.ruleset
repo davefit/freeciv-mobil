@@ -72,7 +72,7 @@ translation_domain = "freeciv-core"
 
 name = _("Barbarian")
 plural = _("?plural:Barbarians")
-groups = "Core", "Barbarian"
+groups = "Core", "Barbarian", "Klassisch"
 legend = _("Since the dawn of civilization, barbarians have been a threat to\
  cultured peoples everywhere.")
 
