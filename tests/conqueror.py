@@ -12,8 +12,8 @@ import mitspieler as base
 ATTACKERS = ["Howitzer", "Artillery", "Armor", "Cannon", "Cavalry", "Catapult", "Dragoons", "Knights",
              "Elephants", "Legion", "Swordsmen", "Chariot", "Archers", "Horsemen"]     # best first
 ATTACK, CONQUER = 45, 51
-WAR_FROM = int(os.environ.get("WAR_FROM", "45"))    # raise the army from this turn on
-GROUP = int(os.environ.get("GROUP", "5"))           # start a campaign with this many attackers
+WAR_FROM = int(os.environ.get("WAR_FROM", "90"))    # raise the army from this turn on; earlier wars cost too many settlers
+GROUP = int(os.environ.get("GROUP", "8"))           # start a campaign with this many attackers
 base.PARAMS.update(city_target=int(os.environ.get("CITIES", "26")), guards=1, second_guard_turn=150, third_guard_turn=300, wonders_from=300)
 base.GOVERNMENTS[:] = ["Communism", "Monarchy"]     # no war weariness, no senate
 base.FORSCHUNG[:] = ["Bronze Working", "Alphabet", "Iron Working", "Ceremonial Burial", "Monarchy", "Currency",
@@ -52,6 +52,8 @@ class Conqueror(base.Partie):
             return await self.send(97, counterpart=p["counterpart"])       # no peace for the victim
         elif n in (25, 28, 27):
             text = p.get("message", "")
+            if "Your attacking" in text:            # the server confirms every real attack
+                self.zaehler["Attacks won" if "succeeded" in text else "Attacks lost"] += 1
             for word in ("You conquer", "You capture", "You destroy", "Your nation is thrust into civil"):
                 if word in text:
                     self.zaehler[word] += 1
@@ -112,7 +114,10 @@ class Conqueror(base.Partie):
                 continue
             await self.propose(nr, (self.ich, clause["EMBASSY"], 0), (nr, clause["EMBASSY"], 0))
             if state in (war, ds["CEASEFIRE"]):
-                await self.propose(nr, (self.ich, clause["CEASEFIRE" if state == war else "PEACE"], 0))
+                # Peace throws our troops out of their land and may disband them, so leave first
+                inside = any(self.felder.get(e["tile"], {}).get("owner") == nr for e in self.army())
+                if state == war or not inside:
+                    await self.propose(nr, (self.ich, clause["CEASEFIRE" if state == war else "PEACE"], 0))
             elif self.victim is not None and self.relations.get((nr, self.victim)) == war and state == ds["PEACE"]:
                 await self.propose(nr, (self.ich, clause["ALLIANCE"], 0))
                 theirs = self.forschung.get(nr, {}).get("inventions", [])
@@ -205,6 +210,9 @@ class Conqueror(base.Partie):
                     moved = True
                 elif (tile := self.blocker(e)) is not None:
                     self.zaehler["Attacks"] += 1    # clear the way first
+                    self.schlecht["hit", e["id"], tile] += 1
+                    self.zaehler["Way blocked by " + next((self.name(self.utypen, o["type"]) for o in list(
+                        self.einheiten.values()) if o.get("tile") == tile), "?")] += 1
                     await self.send(84, action_type=ATTACK, actor_id=e["id"], target_id=tile, sub_tgt_id=0, name="")
                     moved = True
                 elif attempt == 0:
@@ -220,6 +228,10 @@ class Conqueror(base.Partie):
         mine = self.utypen[e["type"]].get("attack_strength", 0) * e.get("hp", 10)
         stacks = collections.defaultdict(int)
         for o in list(self.einheiten.values()):
+            # Land units cannot hit ships; an order the server ignored twice will not work the third time
+            if o.get("tile") is None or self.art(o["tile"]) in ("Ocean", "Deep Ocean", "Lake", None) \
+                    or self.schlecht["hit", e["id"], o["tile"]] > 1:
+                continue
             if (o.get("tile") is not None and o.get("owner") != self.ich and o["tile"] not in cities
                     and self.beziehung.get(o.get("owner")) == base.DS["WAR"] and self.abstand(e["tile"], o["tile"]) == 1):
                 strength = self.utypen[o["type"]].get("defense_strength", 0) * o.get("hp", 10) * 1.5
@@ -266,6 +278,12 @@ class Conqueror(base.Partie):
         await super().bauen()
 
     def waehle_bau(self, s, wachen, siedler, arbeiter):
+        if self.unruhe(s) and wachen:               # a city in disorder produces nothing, calm it first
+            owned = {self.name(self.bauten, i) for i in self.bauten if base.bit(s.get("improvements"), i)}
+            calm = {self.name(self.bauten, i): i for i in self.bauten if base.bit(s.get("can_build_improvement"), i)}
+            for n in ("Temple", "Marketplace", "Colosseum", "Cathedral"):
+                if n in calm and n not in owned:
+                    return base.GEBAEUDE, calm[n]
         plan = super().waehle_bau(s, wachen, siedler, arbeiter)
         if self.runde < WAR_FROM or not self.foreign_cities() or wachen < self.soll_wachen(s["tile"]) or self.unruhe(s):
             return plan
@@ -284,7 +302,8 @@ class Conqueror(base.Partie):
         await super().zug()
         if self.runde % 20 == 0:
             self.sag(f"Army {len(self.army())}, victim {self.spieler.get(self.victim, {}).get('name')}, war {self.at_war}, "
-                     f"cities in reach {len(self.foreign_cities())}, attacks {self.zaehler['Attacks']}")
+                     f"cities in reach {len(self.foreign_cities())}, attacks won {self.zaehler['Attacks won']}, "
+                     f"lost {self.zaehler['Attacks lost']}, ordered {self.zaehler['Attacks']}")
 
 
 if __name__ == "__main__":
