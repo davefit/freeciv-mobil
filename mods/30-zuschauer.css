@@ -1,0 +1,5 @@
+/* Zuschauen: Auswahl statt Zugknoepfe, siehe 30-zuschauer.js */
+body.zuschauer #n_haupt, body.zuschauer #n_akt { display: none !important; }
+#n_schau { display: flex; gap: 10px; align-items: center; background: var(--f); border-radius: 14px; padding: 8px 12px; } #n_schau label { flex: 1; min-width: 0; }
+#n_ui #n_schau select { width: 100%; font: inherit; font-weight: 700; color: inherit; background: var(--f2); border: 0; border-radius: 10px; padding: 9px 8px; }
+#n_ui #n_schau button { background: var(--a); color: #1b1a10; font-weight: 700; border-radius: 12px; min-height: 48px; padding: 0 16px; } #n_schaurunde { white-space: nowrap; }

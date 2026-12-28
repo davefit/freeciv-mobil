@@ -63,6 +63,13 @@ Ohne Passwort kann jeder mitspielen, der die Adresse kennt. Deshalb vorher:
 - Keine Benutzerkonten, kein Mehrspieler-Verzeichnis, kein Spiel per E-Mail, keine Musik.
 - Nach einer Unterbrechung verbindet sich das Handy neu. Die Partie wartet eine Stunde auf dich
   (`IDLE_SECONDS`), danach bleibt der Autosave.
+- Jede Partie hat eigene Spielstände (`partie-<Startzeit>-…`), aufgehoben werden die neuesten 15 je Partie
+  (`KEEP_AUTOSAVES`). Auch ein geladener Spielstand läuft als neue Partie weiter und überschreibt nichts.
+- Statistik im Menü des Spiels: Punkte nach Posten, Verlaufskurven, Forschung, Wunder und eine Chronik aller Völker.
+  Beendete Partien stehen in der Ruhmeshalle auf der Startseite. Die Daten schreibt `config/chronik.lua`,
+  abgelegt werden sie unter `saves/_statistik`.
+- Neue Partien beginnen ohne Anführer (`startunits` in `config/game.serv`). Scheidet dein Volk aus, spielen die anderen Völker die Partie bis Runde 400 zu Ende (`END_TURN`, mindestens
+  aber 50 weitere Runden).
 - Neue deutsche Oberfläche fürs Handy (`mods/20-oberflaeche.js` und `.css`). Die alte gibt es im Menü unter „Klassische Ansicht“.
 - Der Client lädt beim Spielen nichts von Google oder anderen fremden Servern.
 

@@ -155,6 +155,7 @@
   function malen() { if (geplant) return; geplant = true; requestAnimationFrame(function () { geplant = false; try { zeichnen(); } catch (e) { console.error(e); } }); }
   function setze(i, h) { var e = $id(i); if (e.dataset.html !== h) { e.innerHTML = h; e.dataset.html = h; } }
   function terrainText(t) { var x = tile_terrain(t); if (!x) return "Unbekannt"; var s = de(x.name); [["EXTRA_RIVER", "Fluss"], ["EXTRA_ROAD", "Straße"], ["EXTRA_RAIL", "Bahn"], ["EXTRA_MINE", "Mine"], ["EXTRA_IRRIGATION", "bewässert"], ["EXTRA_HUT", "Dorf"]].forEach(function (z) { if (typeof window[z[0]] != "undefined" && tile_has_extra(t, window[z[0]])) s += ", " + z[1]; }); if (t.resource != null && extras[t.resource]) s += ", " + de(extras[t.resource].name); return s; }
+  var besiegt = false;
   function zeichnen() {
     if (!spielt()) return; $id("n_ui").hidden = false; $id("n_laden").hidden = true;
     var p = me(), f = techs[p.researching], bis = p.researching_cost || 0, ha = p.bulbs_researched || 0, cb = get_current_bulbs_output(), pro = cb.self_bulbs - cb.self_upkeep;
@@ -174,7 +175,9 @@
     var w = wartend(), b = $id("n_weiter"), warte = gesendet == game_info.turn, art = warte ? "warte" : ziel ? "zug" : forschtNicht() ? "forsch" : w.length ? "einheit" : "ende";
     b.className = art; b.disabled = warte || !!(ziel && !ziel.weg);
     b.textContent = { warte: "Die anderen ziehen …", zug: ziel && ziel.weg && ziel.weg.nah ? "Angreifen oder handeln" : ziel && ziel.weg ? "Hierher ziehen (" + runden(ziel.weg.turns + 1) + ")" : "Weg wird gesucht …", forsch: "Forschung wählen", einheit: w.length == 1 ? "Letzte freie Einheit" : "Nächste Einheit (" + w.length + ")", ende: "Runde beenden" }[art];
-    $id("n_ende").hidden = art == "ende" || warte; $id("n_ende").innerHTML = ziel ? "Abbrechen" : "Runde beenden";
+    if (!p.is_alive) { b.className = "warte"; b.disabled = true; b.textContent = "Runde " + game_info.turn + ": Die anderen spielen zu Ende …"; }
+    if (!p.is_alive && !besiegt) { besiegt = true; blatt("text", { t: "Dein Volk ist besiegt", x: "Du hast deinen Herrscher oder dein ganzes Reich verloren. Die anderen Völker spielen die Partie jetzt ohne dich zu Ende. Danach siehst du den Endstand. Unter Menü, Statistik kannst du zusehen." }); }
+    $id("n_ende").hidden = art == "ende" || warte || !p.is_alive; $id("n_ende").innerHTML = ziel ? "Abbrechen" : "Runde beenden";
     zeichneBlatt();
   }
   $id("n_ende").onclick = function () { if (ziel) { ziel = null; clear_goto_tiles(); malen(); } else runde(); };
@@ -219,6 +222,13 @@
   function startFehler(x) { var l = $id("n_laden"); if (l.hidden || $id("n_zurueck")) return; l.querySelector("p").textContent = x; l.querySelector("i").remove(); l.insertAdjacentHTML("beforeend", '<button id="n_nochmal">Noch einmal versuchen</button><button id="n_zurueck">Zur Startseite</button>'); $id("n_nochmal").onclick = function () { $(window).unbind("beforeunload"); location.reload(); }; $id("n_zurueck").onclick = function () { $(window).unbind("beforeunload"); location.href = "/"; }; }
   setTimeout(function () { startFehler("Das dauert ungewöhnlich lange."); }, 75000);
   show_dialog_message = function (t, x) { if (!$id("n_laden").hidden) return startFehler("Die Partie konnte nicht gestartet werden."); blatt("text", { t: de(t), x: new DOMParser().parseFromString(String(x).replace(/<br>/g, "\n"), "text/html").body.textContent }); };
+  function zeigeStatistik(endstand) { if (typeof Statistik != "undefined") return Statistik.zeige(civserverport, endstand); $.getScript("/app/statistik.js", function () { Statistik.zeige(civserverport, endstand); }); }
+  show_endgame_dialog = function () {
+    var punkte = {}; endgame_player_info.forEach(function (e) { punkte[e.player_id] = e.score; }); setTimeout(function () { zeigeStatistik(punkte); }, 300);
+    var l = endgame_player_info.slice().sort(function (a, b) { return b.score - a.score; });
+    $id("n_laden").hidden = true; $id("n_ui").hidden = false; $id("n_ende").hidden = true; var b = $id("n_weiter"); b.className = "warte"; b.disabled = true; b.textContent = "Die Partie ist zu Ende";
+    blatt("text", { t: "Endstand", x: l.map(function (e, i) { var p = players[e.player_id]; return (i + 1) + ". " + de(nations[p.nation].plural || nations[p.nation].adjective) + (mine({ owner: e.player_id }) ? " (du)" : "") + ": " + e.score + " Punkte"; }).join("\n") });
+  };
   show_new_game_message = function () { clear_chatbox(); };
   show_city_dialog = function (c) { if (c && mine(c)) { blatt("stadt", c.id); } };
   show_tax_rates_dialog = function () { blatt("steuern"); };
@@ -267,7 +277,7 @@
     menu: function () {
       var c = Object.values(cities).filter(mine);
       return [de(nations[me().nation].plural || nations[me().nation].adjective), "<h3>Städte</h3>" + (c.map(function (o) { var t = get_city_production_type(o); return '<button class="n_reihe" data-tu="zustadt" data-v="' + o.id + '"><span><b>' + esc(o.name) + "</b><small>Größe " + o.size + ", baut " + esc(t ? de(t.name) : "nichts") + "</small></span><em>" + runden(get_city_production_time(o)) + "</em></button>"; }).join("") || "<p>Noch keine. Wähle einen Siedler und tippe auf „Stadt gründen“.</p>") +
-        '<h3>Reich</h3><div class="n_gitter"><button data-tu="blatt" data-v="steuern">Steuern</button><button data-tu="blatt" data-v="regierung">Regierung</button><button data-tu="blatt" data-v="voelker">Völker</button><button data-tu="blatt" data-v="log">Meldungen</button><button data-tu="speichern">Speichern</button><button data-tu="klassisch">Klassische Ansicht</button><button data-tu="blatt" data-v="start">Hilfe</button><button data-tu="heim">Hauptmenü</button></div>'];
+        '<h3>Reich</h3><div class="n_gitter"><button data-tu="blatt" data-v="steuern">Steuern</button><button data-tu="blatt" data-v="regierung">Regierung</button><button data-tu="blatt" data-v="voelker">Völker</button><button data-tu="blatt" data-v="log">Meldungen</button><button data-tu="statistik">Statistik</button><button data-tu="speichern">Speichern</button><button data-tu="klassisch">Klassische Ansicht</button><button data-tu="blatt" data-v="start">Hilfe</button><button data-tu="heim">Hauptmenü</button></div>'];
     },
     steuern: function () {
       var p = me(), max = government_max_rate(p.government); if (!steuer) steuer = { tax: p.tax, luxury: p.luxury, science: p.science };
@@ -315,6 +325,7 @@
     kuendigen: function (d) { blatt("frage", { t: "Vertrag kündigen?", x: "Das kann zum Krieg führen.", j: "Kündigen", f: function () { diplomacy_cancel_treaty(+d.v); } }); },
     logziel: function (d) { var l = log[d.v]; zu(); if (l && l.tile != null && tiles[l.tile]) center_tile_mapcanvas(tiles[l.tile]); },
     ja: function () { var f = blattDaten.f; zu(); f(); },
+    statistik: function () { zu(); zeigeStatistik(); },
     speichern: function () { send_message("/save"); zu(); meldung("Spiel gespeichert"); },
     klassisch: function () { $(window).unbind("beforeunload"); location.href = "/webclient/?klassisch=1&action=hack&type=singleplayer&civserverport=" + civserverport + "&username=" + encodeURIComponent(username); },
     heim: function () { send_message("/save"); $(window).unbind("beforeunload"); setTimeout(function () { location.href = "/"; }, 400); }

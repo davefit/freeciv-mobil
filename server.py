@@ -10,28 +10,37 @@ Ersetzt nginx, Tomcat, MariaDB, publite2 und freeciv-proxy des Originals:
 Abgeleitet von Freeciv-web (https://github.com/freeciv/freeciv-web).
 Lizenz: GNU AGPL v3 oder neuer, siehe LICENSE.txt.
 """
-import asyncio, hashlib, hmac, json, logging, os, re, secrets, socket, struct, subprocess, sys
+import asyncio, hashlib, hmac, json, logging, os, re, secrets, socket, struct, subprocess, sys, time
 from pathlib import Path
 from urllib.parse import urlparse
 from tornado import web, websocket, httpserver
+import chronik
 
 BASE = Path(__file__).resolve().parent
 WEB = BASE / "web"
 SAVES = Path(os.environ.get("SAVES_DIR", BASE / "saves")).resolve()
 RULESETS = Path(os.environ.get("RULESET_DIR", BASE / "rulesets")).resolve()
 SCENARIOS = BASE / "scenarios"
+STATISTIK = SAVES / "_statistik"
 SERVER_BIN = os.environ.get("FREECIV_BIN", "freeciv-web")
 PORT = int(os.environ.get("PORT", "8080"))
 PASSWORD = os.environ.get("FREECIV_PASSWORD", "")
 IDLE_SECONDS = int(os.environ.get("IDLE_SECONDS", "3600"))
 MAX_GAMES = int(os.environ.get("MAX_GAMES", "4"))
-KEEP_AUTOSAVES = int(os.environ.get("KEEP_AUTOSAVES", "15"))
+KEEP_AUTOSAVES = int(os.environ.get("KEEP_AUTOSAVES", "15"))      # je Partie
+END_TURN = int(os.environ.get("END_TURN", "400"))                 # nur nach dem Tod des Spielers
 
 log = logging.getLogger("freeciv-mobil")
 games = {}          # Port -> Popen, aelteste zuerst
 players = {}        # Port -> Zahl der verbundenen Browser
+sockets = set()     # offene Verbindungen mit Spielserver
+finishing = set()   # Ports, deren Partie ohne Menschen zu Ende laeuft
+chronicles = {}     # Port -> Chronik der laufenden Partie
+recording = set()   # Ports, in denen das Chronik-Skript laeuft
 SESSION = secrets.token_hex(32)
 SAVE_RE = re.compile(r"\.sav(\.(xz|zst|gz|bz2))?$")
+TURN_RE = re.compile(r"-T\d+-.*$")
+PID_RE = re.compile(r'"pid":\s*(\d+)')
 USER_RE = re.compile(r"[a-z][a-z0-9]{2,30}")
 
 # ---------------------------------------------------------------- Spielserver
@@ -41,7 +50,48 @@ def running():
         if proc.poll() is not None:
             log.info("Partie auf Port %s beendet (%s)", port, proc.returncode)
             del games[port]
+            if port in chronicles:
+                keep_chronicle(chronicles.pop(port))
     return games
+
+
+def console(port, *lines):
+    """Befehle an die Konsole des Spielservers geben (volle Rechte, anders als der Browser)."""
+    try:
+        games[port].stdin.write("".join(line + "\n" for line in lines).encode())
+    except (KeyError, OSError) as err:
+        log.warning("Konsole von Port %s nicht erreichbar: %r", port, err)
+
+
+def name_saves(port, loaded=None):
+    """Eigener Name (Startzeit in UTC) je Partie, damit keine die Spielstaende einer anderen ueberschreibt."""
+    name = time.strftime(f"partie-%Y%m%d-%H%M%S-{port}", time.gmtime())
+    console(port, f"set savename {name}")
+    chronicles[port].benenne(name, loaded)
+
+
+def keep_chronicle(c):
+    try:
+        c.speichere()
+    except OSError as err:
+        log.warning("Statistik nicht gespeichert: %s", err)
+
+
+def start_chronicle(port):
+    """Skript laden, das Ereignisse und Werte aller Voelker ins Protokoll schreibt."""
+    if port not in recording:
+        recording.add(port)
+        console(port, f"lua file {BASE / 'config' / 'chronik.lua'}")
+
+
+def finish_game(port, turn):
+    """Kein Mensch lebt mehr: Der Spielserver wuerde ewig warten. Mit Zeitlimit spielen die KI-Voelker weiter."""
+    if port in finishing:
+        return
+    finishing.add(port)
+    end = max(END_TURN, turn + 50)
+    log.info("Spieler auf Port %s besiegt (Runde %s), Partie laeuft bis Runde %s weiter", port, turn, end)
+    console(port, f"set endturn {end}", "set timeout 1")
 
 
 def free_port():
@@ -88,18 +138,22 @@ async def start_game():
     env.pop("FREECIV_PASSWORD", None)
     with open(BASE / "logs" / f"game-{port}.log", "wb") as out:
         games[port] = subprocess.Popen(
-            [SERVER_BIN, "--debug", "1", "--port", str(port), "--bind", "127.0.0.1",
+            [SERVER_BIN, "--debug", "2", "--port", str(port), "--bind", "127.0.0.1",
              "--Announce", "none", "--exit-on-end", "--quitidle", str(IDLE_SECONDS),
              "--type", "singleplayer", "--read", str(BASE / "config" / "game.serv"),
              "--saves", str(SAVES), "--scenarios", str(SCENARIOS)],
-            stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
-            env=env, cwd=BASE)
+            stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT,
+            env=env, cwd=BASE, bufsize=0)
+    finishing.discard(port)
+    recording.discard(port)
+    chronicles[port] = chronik.Chronik(BASE / "logs" / f"game-{port}.log", STATISTIK)
     for _ in range(100):
         if games[port].poll() is not None:
             break
         try:
             _, w = await asyncio.open_connection("127.0.0.1", port)
             w.close()
+            name_saves(port)
             return port
         except OSError:
             await asyncio.sleep(0.1)
@@ -107,10 +161,15 @@ async def start_game():
 
 
 def prune_autosaves():
+    """Je Partie nur die neuesten Spielstaende behalten."""
     autos = sorted((f for f in SAVES.iterdir() if f.is_file() and SAVE_RE.search(f.name)),
                    key=lambda f: f.stat().st_mtime, reverse=True)
-    for f in autos[KEEP_AUTOSAVES:]:
-        f.unlink(missing_ok=True)
+    kept = {}
+    for f in autos:
+        game = TURN_RE.sub("", f.name)
+        kept[game] = kept.get(game, 0) + 1
+        if kept[game] > KEEP_AUTOSAVES:
+            f.unlink(missing_ok=True)
 
 # ---------------------------------------------------------------- Webseiten
 
@@ -238,6 +297,22 @@ class Alive(Base):
         self.write({"alive": int(port) in running()})
 
 
+class Statistics(Base):
+    """Chronik einer laufenden (Port) oder frueheren Partie (Name)."""
+    def get(self, key):
+        if key.isdigit() and int(key) in chronicles:
+            c = chronicles[int(key)]
+            c.lies()
+            return self.write(c.d)
+        d = chronik.lade(STATISTIK, key)
+        self.write(d) if d else self.send_error(404)
+
+
+class HallOfFame(Base):
+    def get(self):
+        self.write({"partien": chronik.ruhmeshalle(STATISTIK)})
+
+
 class SaveList(Base):
     def post(self):
         user = self.get_query_argument("username", "").lower()
@@ -269,7 +344,7 @@ class Update(Base):
         text = out.decode("utf-8", "replace")
         log.info("Aktualisieren: %s", text.strip())
         self.write({"ok": proc.returncode == 0, "neu": "Already up to date" not in text})
-        if Path(__file__).read_bytes() != SOURCE:
+        if source() != SOURCE:
             asyncio.get_running_loop().call_later(0.5, restart)
 
 
@@ -301,6 +376,9 @@ class Socket(websocket.WebSocketHandler):
     writer = None
     task = None
     port = None
+    loading = None              # Name des Spielstands aus "/load"
+    conn_id = player = None     # eigene Nummern im Spielserver
+    turn = 0
 
     def prepare(self):
         if PASSWORD and not self.get_signed_cookie("fc", max_age_days=30):
@@ -335,11 +413,44 @@ class Socket(websocket.WebSocketHandler):
             reader, self.writer = await asyncio.open_connection("127.0.0.1", port)
             self.port = port
             players[port] = players.get(port, 0) + 1
+            self.dead = set()
+            sockets.add(self)
             self.task = asyncio.create_task(self.pump(reader))
+        if m := re.search(r'"/load ([\w.-]+)"', message):
+            self.loading = m[1]
         data = message.encode()
         if len(data) + 3 > 65535:
             return
         self.writer.write(struct.pack(">H", len(data) + 3) + data + b"\0")
+
+    def watch(self, text):
+        """Mitlesen: neue Partie geladen? Eigenes Volk besiegt?"""
+        pid = PID_RE.search(text)
+        pid = int(pid[1]) if pid else 0
+        if pid not in (5, 16, 51, 115, 127, 163):
+            return
+        try:
+            p = json.loads(text)
+        except ValueError:
+            return
+        if pid == 163:                      # PACKET_GAME_LOAD: bringt den Namen der alten Partie mit
+            return name_saves(self.port, self.loading)
+        if pid == 5:                        # PACKET_SERVER_JOIN_REPLY
+            self.conn_id = p.get("conn_id")
+        elif pid in (16, 127):              # PACKET_GAME_INFO, PACKET_NEW_YEAR
+            self.turn = p.get("turn", self.turn)
+            if self.turn > 0:
+                start_chronicle(self.port)
+        elif pid == 115:                    # PACKET_CONN_INFO
+            if p.get("id") == self.conn_id:
+                self.player = None if p.get("observer") else p.get("player_num")
+        elif p.get("is_alive"):             # PACKET_PLAYER_INFO
+            self.dead.discard(p.get("playerno"))
+        else:
+            self.dead.add(p.get("playerno"))
+        if self.turn > 0 and self.player in self.dead and all(
+                s.player is None or s.player in s.dead for s in sockets if s.port == self.port):
+            finish_game(self.port, self.turn)
 
     async def pump(self, reader):
         """Pakete vom Spielserver lesen und gebuendelt an den Browser geben."""
@@ -355,6 +466,7 @@ class Socket(websocket.WebSocketHandler):
                     if len(buf) - pos < size:
                         break
                     out.append(buf[pos + 2:pos + size - 1].decode("utf-8", "ignore"))
+                    self.watch(out[-1])
                     pos += size
                 buf = buf[pos:]
                 if out:
@@ -365,6 +477,7 @@ class Socket(websocket.WebSocketHandler):
             self.close()
 
     def on_close(self):
+        sockets.discard(self)
         if self.port is not None:
             players[self.port] = max(0, players.get(self.port, 1) - 1)
         if self.writer:
@@ -373,12 +486,18 @@ class Socket(websocket.WebSocketHandler):
             self.task.cancel()
 
 
-SOURCE = Path(__file__).read_bytes()
+def source():
+    return Path(__file__).read_bytes() + Path(chronik.__file__).read_bytes()
+
+
+SOURCE = source()
 
 
 def restart():
     """Neuen Servercode laden. Laufende Partien enden, der Autosave bleibt."""
     log.info("Neustart mit neuer Fassung")
+    for c in chronicles.values():
+        keep_chronicle(c)
     for proc in games.values():
         proc.terminate()
     os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve())])
@@ -390,6 +509,7 @@ def app():
         (r"/", Home), (r"/login", Login), (r"/webclient/", Client),
         (r"/(?:css/)?bundle\.(js|css)", Bundle),
         (r"/civclientlauncher", Launcher), (r"/alive/(\d+)", Alive),
+        (r"/statistik/([\w-]+)", Statistics), (r"/ruhmeshalle", HallOfFame),
         (r"/listsavegames", SaveList), (r"/aktualisieren", Update),
         (r"/validate_user", Answer, {"text": "user_does_not_exist"}),
         (r"/freeciv_time_played_stats", Answer), (r"/hall_of_fame_post", Answer),
@@ -407,9 +527,13 @@ async def main():
              "" if PASSWORD else "  (ohne Passwort, nur im Heimnetz verwenden)")
     try:
         while True:
-            await asyncio.sleep(60)
+            await asyncio.sleep(30)
             running()
+            for c in chronicles.values():
+                keep_chronicle(c)
     finally:
+        for c in chronicles.values():
+            keep_chronicle(c)
         for proc in games.values():
             proc.terminate()
 

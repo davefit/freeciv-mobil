@@ -17,8 +17,8 @@ set compresstype xz
 set globalwarming disabled
 set nuclearwinter disabled
 
-# Automatisch speichern: jede Runde und beim Beenden
-set savename auto
+# Automatisch speichern: jede Runde und beim Beenden.
+# Den Namen (savename) vergibt server.py, fuer jede Partie einen eigenen.
 set saveturns 1
 set autosaves "TURN|GAMEOVER|QUITIDLE|INTERRUPT"
 
@@ -26,3 +26,7 @@ set autosaves "TURN|GAMEOVER|QUITIDLE|INTERRUPT"
 set size 4
 set landm 40
 set aifill 5
+
+# Start ohne Anfuehrer (das "k" im Regelwerk): c = Siedler, w = Bautrupp, x = Entdecker.
+# Ein Volk scheidet damit nicht mehr aus, nur weil eine einzelne Einheit stirbt.
+set startunits ccwwx
