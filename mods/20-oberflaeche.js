@@ -356,7 +356,13 @@
     var a = $.getUrlVar("action"); if (a == "hack") return intro();
     var n = "spieler"; try { n = localStorage.getItem("n_name") || n; } catch (e) {} username = n; if (!/^[a-z][a-z0-9]{2,30}$/.test(username)) username = "spieler";
     var stand = $.getUrlVar("stand"); autostart = !stand; network_init();
-    if (stand) { game_loaded = true; wait_for_text("You are logged in as", function () { send_message("/load " + decodeURIComponent(stand)); }); wait_for_text("Load complete", function () { setTimeout(pregame_start_game, 600); }); }
+    if (stand) { game_loaded = true; wait_for_text("You are logged in as", function () { send_message("/load " + decodeURIComponent(stand)); }); wait_for_text("Load complete", function () { setTimeout(function () {
+      // A save played under another user name leaves us without a nation: take over the human player's one.
+      var human = !client.conn.playing && Object.values(players).find(function (p) { return p.is_alive && p.username && p.username.toLowerCase() != "unassigned"; });
+      // The server accepts a single word here and completes it to the full player name.
+      if (human) send_message("/take " + human.name.split(" ")[0]);
+      setTimeout(pregame_start_game, human ? 600 : 0);
+    }, 600); }); }
   };
   var los = pregame_start_game;
   /* Auswahl der Startseite an den Spielserver geben, erst dann beginnen. */
