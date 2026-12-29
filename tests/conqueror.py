@@ -23,6 +23,8 @@ base.FORSCHUNG[:] = ["Bronze Working", "Alphabet", "Iron Working", "Ceremonial B
 
 
 class Conqueror(base.Partie):
+    builder = False                                 # the road network and caravans belong to CivPlayerOne
+
     def __init__(self):
         super().__init__()
         self.hidden = set()                         # army units, invisible for the inherited routines

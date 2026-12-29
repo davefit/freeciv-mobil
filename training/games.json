@@ -1,0 +1,4724 @@
+[
+ {
+  "name": "a1",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "a2",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "alt400-301",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 780
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 671
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 454
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 410
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 241
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Khmer",
+    "score": 187
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 410,
+   "fitness": 0.879,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.763,
+    "score": 408,
+    "rival_score": 534.8,
+    "cities_50": 9,
+    "rival_cities_50": 10.2,
+    "cities": 22,
+    "rival_cities": 28.2,
+    "techs": 67,
+    "rival_techs": 77.8,
+    "units": 124,
+    "gold": 113,
+    "poor_share": 0.01,
+    "unrest_share": 0.05,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "alt400-302",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 581
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 474
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 365
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "American",
+    "score": 242
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 210
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 91
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 365,
+   "fitness": 1.142,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 1.073,
+    "score": 365,
+    "rival_score": 340.2,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 15.8,
+    "techs": 63,
+    "rival_techs": 65.0,
+    "units": 184,
+    "gold": 12,
+    "poor_share": 0.01,
+    "unrest_share": 0.1,
+    "cities_lost": 3
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "alt400-303",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Jeanne d'Arc",
+    "nation": "French",
+    "score": 987
+   },
+   {
+    "leader": "Shivaji",
+    "nation": "Indian",
+    "score": 776
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 306
+   },
+   {
+    "leader": "Oda Nobunaga",
+    "nation": "Japanese",
+    "score": 242
+   },
+   {
+    "leader": "Tokhtamysh",
+    "nation": "Mongol",
+    "score": 166
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "303",
+   "won": false,
+   "score": 306,
+   "fitness": 0.564,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.56,
+    "score": 303,
+    "rival_score": 541.5,
+    "cities_50": 6,
+    "rival_cities_50": 10.8,
+    "cities": 21,
+    "rival_cities": 22.2,
+    "techs": 59,
+    "rival_techs": 72.2,
+    "units": 134,
+    "gold": 43,
+    "poor_share": 0.03,
+    "unrest_share": 0.16,
+    "cities_lost": 9
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "debug",
+  "last_turn": 5,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Jean-Bédel Bokassa",
+    "nation": "Central African",
+    "score": 2
+   },
+   {
+    "leader": "Manuel Carrera",
+    "nation": "Guatemalan",
+    "score": 2
+   },
+   {
+    "leader": "Grégoire Kayibanda",
+    "nation": "Rwandan",
+    "score": 2
+   },
+   {
+    "leader": "S. M. Koya",
+    "nation": "Fijian",
+    "score": 2
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 1
+   }
+  ]
+ },
+ {
+  "name": "erob1",
+  "last_turn": 120,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "erob2",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 214
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 190
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 187
+   },
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 166
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 119
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Persian",
+    "score": 105
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Indian",
+    "score": 99
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": false,
+   "fitness": 1.256,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 1.038,
+    "score": 178,
+    "rival_score": 171.5,
+    "cities_50": 9,
+    "rival_cities_50": 11.2,
+    "cities": 28,
+    "rival_cities": 20.0,
+    "techs": 27,
+    "rival_techs": 38.8,
+    "units": 116,
+    "gold": 58,
+    "poor_share": 0.0,
+    "unrest_share": 0.56,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "erob3",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 196
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 194
+   },
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 180
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 168
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 154
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": false,
+   "score": 154,
+   "fitness": 0.835,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 0.833,
+    "score": 153,
+    "rival_score": 183.8,
+    "cities_50": 9,
+    "rival_cities_50": 12.2,
+    "cities": 24,
+    "rival_cities": 32.5,
+    "techs": 24,
+    "rival_techs": 40.8,
+    "units": 88,
+    "gold": 34,
+    "poor_share": 0.01,
+    "unrest_share": 0.49,
+    "cities_lost": 3
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "erob4",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 198
+   },
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 194
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 188
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 188
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 165
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": false,
+   "score": 165,
+   "fitness": 0.859,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 0.878,
+    "score": 167,
+    "rival_score": 190.2,
+    "cities_50": 9,
+    "rival_cities_50": 11.2,
+    "cities": 22,
+    "rival_cities": 31.0,
+    "techs": 26,
+    "rival_techs": 39.0,
+    "units": 110,
+    "gold": 49,
+    "poor_share": 0.0,
+    "unrest_share": 0.34,
+    "cities_lost": 4
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "erob5",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Jasaw Chan K'awiil I",
+    "nation": "Mayan",
+    "score": 186
+   },
+   {
+    "leader": "Suryavarman II",
+    "nation": "Khmer",
+    "score": 174
+   },
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 169
+   },
+   {
+    "leader": "Andrew Johnson",
+    "nation": "American",
+    "score": 163
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 89
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "78",
+   "won": false,
+   "score": 89,
+   "fitness": 0.514,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 0.496,
+    "score": 86,
+    "rival_score": 173.5,
+    "cities_50": 4,
+    "rival_cities_50": 9.8,
+    "cities": 11,
+    "rival_cities": 22.8,
+    "techs": 20,
+    "rival_techs": 37.0,
+    "units": 31,
+    "gold": 40,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 5
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "g77",
+  "last_turn": 201,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 314
+   },
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 252
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 227
+   },
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 219
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 213
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": true,
+   "score": 314,
+   "fitness": 1.379,
+   "lessons": []
+  }
+ },
+ {
+  "name": "g78",
+  "last_turn": 201,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Suryavarman II",
+    "nation": "Khmer",
+    "score": 254
+   },
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 235
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 228
+   },
+   {
+    "leader": "Andrew Johnson",
+    "nation": "American",
+    "score": 213
+   },
+   {
+    "leader": "Jasaw Chan K'awiil I",
+    "nation": "Mayan",
+    "score": 148
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Ottoman",
+    "score": 134
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "78",
+   "won": false,
+   "score": 228,
+   "fitness": 1.159,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 1.074,
+    "score": 228,
+    "rival_score": 212.2,
+    "cities_50": 3,
+    "rival_cities_50": 9.5,
+    "cities": 26,
+    "rival_cities": 25.5,
+    "techs": 49,
+    "rival_techs": 47.8,
+    "units": 122,
+    "gold": 55,
+    "poor_share": 0.01,
+    "unrest_share": 0.24,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "gemma",
+  "last_turn": 81,
+  "player": "CivPlayerOne",
+  "gemma": true,
+  "finished": false
+ },
+ {
+  "name": "gemma2",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": true,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Álvaro Caminha",
+    "nation": "Santomean",
+    "score": 459
+   },
+   {
+    "leader": "Maria Shvarnovna",
+    "nation": "Ossetian",
+    "score": 373
+   },
+   {
+    "leader": "Patrice Lumumba",
+    "nation": "Congolese",
+    "score": 324
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 304
+   },
+   {
+    "leader": "Albert de Cuyck",
+    "nation": "Liegean",
+    "score": 14
+   }
+  ]
+ },
+ {
+  "name": "h81",
+  "last_turn": 201,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 286
+   },
+   {
+    "leader": "Wang Kon",
+    "nation": "Korean",
+    "score": 211
+   },
+   {
+    "leader": "Khülegü",
+    "nation": "Mongol",
+    "score": 206
+   },
+   {
+    "leader": "Thayendanegea",
+    "nation": "Iroquois",
+    "score": 180
+   },
+   {
+    "leader": "Mutsuhito",
+    "nation": "Japanese",
+    "score": 140
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "81",
+   "won": true,
+   "score": 286,
+   "fitness": 1.552,
+   "lessons": []
+  }
+ },
+ {
+  "name": "h82",
+  "last_turn": 201,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 312
+   },
+   {
+    "leader": "Vladimir Monomakh",
+    "nation": "Russian",
+    "score": 252
+   },
+   {
+    "leader": "Hiawatha",
+    "nation": "Iroquois",
+    "score": 246
+   },
+   {
+    "leader": "Mönkh",
+    "nation": "Mongol",
+    "score": 235
+   },
+   {
+    "leader": "K'uk B'alam",
+    "nation": "Mayan",
+    "score": 204
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "82",
+   "won": true,
+   "score": 312,
+   "fitness": 1.332,
+   "lessons": []
+  }
+ },
+ {
+  "name": "h83",
+  "last_turn": 201,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 281
+   },
+   {
+    "leader": "Osman",
+    "nation": "Ottoman",
+    "score": 187
+   },
+   {
+    "leader": "Rodrigo Díaz de Vivar",
+    "nation": "Spanish",
+    "score": 166
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Korean",
+    "score": 166
+   },
+   {
+    "leader": "Eleanor Roosevelt",
+    "nation": "American",
+    "score": 157
+   },
+   {
+    "leader": "Suiko",
+    "nation": "Japanese",
+    "score": 124
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Mongol",
+    "score": 84
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "83",
+   "won": true,
+   "score": 281,
+   "fitness": 1.907,
+   "lessons": []
+  }
+ },
+ {
+  "name": "k1",
+  "last_turn": 70,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "k2",
+  "last_turn": 70,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "k3",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz",
+  "last_turn": 13,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Jimmu",
+    "nation": "Japanese",
+    "score": 6
+   },
+   {
+    "leader": "Chumong",
+    "nation": "Korean",
+    "score": 6
+   },
+   {
+    "leader": "Vladimir Putin",
+    "nation": "Russian",
+    "score": 5
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 4
+   },
+   {
+    "leader": "Isabel II",
+    "nation": "Spanish",
+    "score": 4
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 21,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "5",
+   "won": false,
+   "score": 4,
+   "fitness": 0.762,
+   "review": {
+    "turn": 12,
+    "alive": true,
+    "fitness": 2.0,
+    "score": 4,
+    "rival_score": 2.0,
+    "cities_50": 2,
+    "rival_cities_50": 2.0,
+    "cities": 2,
+    "rival_cities": 2.0,
+    "techs": 1,
+    "rival_techs": 0.5,
+    "units": 5,
+    "gold": 34,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": []
+  }
+ },
+ {
+  "name": "kurz1",
+  "last_turn": 50,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz2",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz3",
+  "last_turn": 50,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz4",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz5",
+  "last_turn": 40,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz6",
+  "last_turn": 20,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz7",
+  "last_turn": 40,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz8",
+  "last_turn": 20,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurz9",
+  "last_turn": 50,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurzA",
+  "last_turn": 50,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurzB",
+  "last_turn": 30,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurzC",
+  "last_turn": 50,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "kurzD",
+  "last_turn": 30,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "lang-0-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 224
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 195
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 190
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 129
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 124
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mongol",
+    "score": 83
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 195,
+   "fitness": 1.3,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 1.17,
+    "score": 194,
+    "rival_score": 165.8,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 23,
+    "rival_cities": 18.8,
+    "techs": 39,
+    "rival_techs": 39.8,
+    "units": 85,
+    "gold": 48,
+    "poor_share": 0.0,
+    "unrest_share": 0.14,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-0-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 363
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 327
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 224
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 185
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Russian",
+    "score": 103
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 88
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 185,
+   "fitness": 0.837,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.749,
+    "score": 184,
+    "rival_score": 245.8,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 21.8,
+    "techs": 39,
+    "rival_techs": 44.8,
+    "units": 92,
+    "gold": 92,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-1-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 252
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 238
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 223
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 206
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 101
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 206,
+   "fitness": 1.012,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.999,
+    "score": 205,
+    "rival_score": 205.2,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 23,
+    "rival_cities": 20.0,
+    "techs": 45,
+    "rival_techs": 42.2,
+    "units": 81,
+    "gold": 53,
+    "poor_share": 0.0,
+    "unrest_share": 0.14,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-1-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 301
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 259
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 230
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 174
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 128
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Spanish",
+    "score": 107
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 174,
+   "fitness": 0.849,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.758,
+    "score": 174,
+    "rival_score": 229.5,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 21.2,
+    "techs": 44,
+    "rival_techs": 43.8,
+    "units": 97,
+    "gold": 87,
+    "poor_share": 0.01,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-a-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 232
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 216
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 202
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 178
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 121
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mongol",
+    "score": 76
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 202,
+   "fitness": 1.227,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 1.06,
+    "score": 198,
+    "rival_score": 186.8,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 23,
+    "rival_cities": 19.2,
+    "techs": 46,
+    "rival_techs": 41.2,
+    "units": 78,
+    "gold": 43,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-a-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 305
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 303
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 301
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 179
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 142
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mali",
+    "score": 101
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 179,
+   "fitness": 0.777,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.701,
+    "score": 179,
+    "rival_score": 255.2,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 24.5,
+    "techs": 44,
+    "rival_techs": 46.2,
+    "units": 89,
+    "gold": 44,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too many units for the empire",
+     "third_guard_turn",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-b-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 224
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 221
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 220
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 186
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 138
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Byzantine",
+    "score": 119
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Korean",
+    "score": 118
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 221,
+   "fitness": 1.319,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 1.104,
+    "score": 218,
+    "rival_score": 197.5,
+    "cities_50": 9,
+    "rival_cities_50": 10.2,
+    "cities": 23,
+    "rival_cities": 19.5,
+    "techs": 49,
+    "rival_techs": 45.5,
+    "units": 85,
+    "gold": 48,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lang-b-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 288
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 275
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 222
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 187
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 85
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mali",
+    "score": 65
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 187,
+   "fitness": 1.0,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.848,
+    "score": 185,
+    "rival_score": 218.2,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 17.2,
+    "techs": 43,
+    "rival_techs": 43.8,
+    "units": 95,
+    "gold": 61,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too many units for the empire",
+     "third_guard_turn",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "lauf1",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": true,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Axmed Guray",
+    "nation": "Somali",
+    "score": 1063
+   },
+   {
+    "leader": "Olav Trygvasson",
+    "nation": "Norwegian",
+    "score": 400
+   },
+   {
+    "leader": "Menuas",
+    "nation": "Armenian",
+    "score": 394
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 240
+   },
+   {
+    "leader": "Daniel O'Connell",
+    "nation": "Irish",
+    "score": 104
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "English",
+    "score": 80
+   }
+  ]
+ },
+ {
+  "name": "mehr-a-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 248
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 196
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 185
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 134
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 112
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 36,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 185,
+   "fitness": 1.072,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 1.067,
+    "score": 183,
+    "rival_score": 171.5,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 23,
+    "rival_cities": 18.0,
+    "techs": 39,
+    "rival_techs": 42.0,
+    "units": 79,
+    "gold": 60,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "mehr-a-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 318
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 307
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 264
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 183
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 142
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mali",
+    "score": 82
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 36,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 183,
+   "fitness": 0.822,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.728,
+    "score": 183,
+    "rival_score": 251.2,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 21.5,
+    "techs": 45,
+    "rival_techs": 46.0,
+    "units": 99,
+    "gold": 82,
+    "poor_share": 0.01,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too many units for the empire",
+     "third_guard_turn",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "mehr-b-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 397
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 276
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 166
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 159
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Iroquois",
+    "score": 101
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 66
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 36,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 159,
+   "fitness": 0.79,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.709,
+    "score": 159,
+    "rival_score": 224.2,
+    "cities_50": 6,
+    "rival_cities_50": 11.0,
+    "cities": 21,
+    "rival_cities": 20.8,
+    "techs": 36,
+    "rival_techs": 41.2,
+    "units": 82,
+    "gold": 77,
+    "poor_share": 0.0,
+    "unrest_share": 0.53,
+    "cities_lost": 5
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "mehr-b-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 291
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 247
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 190
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 183
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 117
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 36,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 183,
+   "fitness": 0.866,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.868,
+    "score": 183,
+    "rival_score": 210.8,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 20.8,
+    "techs": 44,
+    "rival_techs": 44.0,
+    "units": 97,
+    "gold": 55,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "netz1-301",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 327
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 309
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 301
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 174
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 75
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 174,
+   "fitness": 0.688,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.698,
+    "score": 172,
+    "rival_score": 246.5,
+    "cities_50": 8,
+    "rival_cities_50": 10.2,
+    "cities": 24,
+    "rival_cities": 23.5,
+    "techs": 38,
+    "rival_techs": 45.0,
+    "units": 84,
+    "gold": 70,
+    "poor_share": 0.01,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "netz1-302",
+  "last_turn": 201,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 338
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 277
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 264
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 161
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 149
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 161,
+   "fitness": 0.626,
+   "review": {
+    "turn": 200,
+    "alive": true,
+    "fitness": 0.611,
+    "score": 157,
+    "rival_score": 257.0,
+    "cities_50": 13,
+    "rival_cities_50": 9.0,
+    "cities": 19,
+    "rival_cities": 23.5,
+    "techs": 39,
+    "rival_techs": 45.2,
+    "units": 74,
+    "gold": 37,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "neu400-301",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 650
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 311
+   },
+   {
+    "leader": "Unassigned3",
+    "nation": "Ottoman",
+    "score": 284
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 259
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 229
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mayan",
+    "score": 209
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 159
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Iroquois",
+    "score": 107
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 259,
+   "fitness": 0.93,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.765,
+    "score": 257,
+    "rival_score": 335.8,
+    "cities_50": 8,
+    "rival_cities_50": 10.2,
+    "cities": 19,
+    "rival_cities": 12.5,
+    "techs": 48,
+    "rival_techs": 62.5,
+    "units": 110,
+    "gold": 43,
+    "poor_share": 0.0,
+    "unrest_share": 0.52,
+    "cities_lost": 18
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "neu400-302",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 893
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 726
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 410
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 203
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 164
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Spanish",
+    "score": 145
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Japanese",
+    "score": 127
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 410,
+   "fitness": 1.089,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.824,
+    "score": 407,
+    "rival_score": 494.0,
+    "cities_50": 13,
+    "rival_cities_50": 9.0,
+    "cities": 19,
+    "rival_cities": 24.0,
+    "techs": 75,
+    "rival_techs": 70.2,
+    "units": 128,
+    "gold": 7808,
+    "poor_share": 0.01,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "hoarded gold",
+     "gold_reserve",
+     -1
+    ],
+    [
+     "too many units for the empire",
+     "third_guard_turn",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "neu400b-301",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 1226
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 286
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 285
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 200
+   },
+   {
+    "leader": "Unassigned3",
+    "nation": "Russian",
+    "score": 184
+   },
+   {
+    "leader": "Unassigned2",
+    "nation": "Indian",
+    "score": 169
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Iroquois",
+    "score": 167
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 55
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 55,
+   "fitness": 0.153,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.11,
+    "score": 55,
+    "rival_score": 499.0,
+    "cities_50": 8,
+    "rival_cities_50": 10.2,
+    "cities": 1,
+    "rival_cities": 19.0,
+    "techs": 20,
+    "rival_techs": 64.5,
+    "units": 4,
+    "gold": 79,
+    "poor_share": 0.01,
+    "unrest_share": 0.03,
+    "cities_lost": 18
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "neu400b-302",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 964
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 517
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 303
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 291
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 212
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Mongol",
+    "score": 198
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 303,
+   "fitness": 0.694,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.613,
+    "score": 303,
+    "rival_score": 494.2,
+    "cities_50": 13,
+    "rival_cities_50": 9.0,
+    "cities": 20,
+    "rival_cities": 25.0,
+    "techs": 60,
+    "rival_techs": 76.2,
+    "units": 134,
+    "gold": 44,
+    "poor_share": 0.01,
+    "unrest_share": 0.19,
+    "cities_lost": 5
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "neu400b-303",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Shivaji",
+    "nation": "Indian",
+    "score": 1058
+   },
+   {
+    "leader": "Jeanne d'Arc",
+    "nation": "French",
+    "score": 605
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 418
+   },
+   {
+    "leader": "Oda Nobunaga",
+    "nation": "Japanese",
+    "score": 255
+   },
+   {
+    "leader": "Tokhtamysh",
+    "nation": "Mongol",
+    "score": 158
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Chinese",
+    "score": 104
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 40,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "303",
+   "won": false,
+   "score": 418,
+   "fitness": 0.959,
+   "review": {
+    "turn": 400,
+    "alive": true,
+    "fitness": 0.813,
+    "score": 418,
+    "rival_score": 514.0,
+    "cities_50": 7,
+    "rival_cities_50": 10.8,
+    "cities": 19,
+    "rival_cities": 21.5,
+    "techs": 85,
+    "rival_techs": 74.8,
+    "units": 122,
+    "gold": 158,
+    "poor_share": 0.01,
+    "unrest_share": 0.15,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too many units for the empire",
+     "third_guard_turn",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "ohne1",
+  "last_turn": 94,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "ohne2",
+  "last_turn": 114,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "probe",
+  "last_turn": 5,
+  "player": "CivPlayerOne",
+  "gemma": true,
+  "finished": false
+ },
+ {
+  "name": "probe2",
+  "last_turn": 61,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Bill Skate",
+    "nation": "Papua New Guinean",
+    "score": 39
+   },
+   {
+    "leader": "Manny Mori",
+    "nation": "Micronesian",
+    "score": 38
+   },
+   {
+    "leader": "Zulfikar Ali Bhutto",
+    "nation": "Pakistani",
+    "score": 38
+   },
+   {
+    "leader": "Ibrahim Abboud",
+    "nation": "Sudanese",
+    "score": 33
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 15
+   }
+  ]
+ },
+ {
+  "name": "probe3",
+  "last_turn": 60,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": false
+ },
+ {
+  "name": "spaet77",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 231
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 194
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 188
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 168
+   },
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 139
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Ethiopian",
+    "score": 91
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": false,
+   "score": 194,
+   "fitness": 1.187,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 1.088,
+    "score": 192,
+    "rival_score": 176.5,
+    "cities_50": 9,
+    "rival_cities_50": 11.2,
+    "cities": 30,
+    "rival_cities": 21.2,
+    "techs": 25,
+    "rival_techs": 38.2,
+    "units": 90,
+    "gold": 48,
+    "poor_share": 0.0,
+    "unrest_share": 0.34,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "spaet77b",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Itzamnaaj B'alam II",
+    "nation": "Mayan",
+    "score": 224
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 187
+   },
+   {
+    "leader": "Hirohito",
+    "nation": "Japanese",
+    "score": 176
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 167
+   },
+   {
+    "leader": "Anna Ioannovna",
+    "nation": "Russian",
+    "score": 159
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "English",
+    "score": 94
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "77",
+   "won": false,
+   "score": 187,
+   "fitness": 1.14,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 1.05,
+    "score": 190,
+    "rival_score": 181.0,
+    "cities_50": 9,
+    "rival_cities_50": 12.2,
+    "cities": 32,
+    "rival_cities": 29.5,
+    "techs": 28,
+    "rival_techs": 38.5,
+    "units": 102,
+    "gold": 57,
+    "poor_share": 0.0,
+    "unrest_share": 0.26,
+    "cities_lost": 6
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "spaet78",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Jasaw Chan K'awiil I",
+    "nation": "Mayan",
+    "score": 204
+   },
+   {
+    "leader": "Andrew Johnson",
+    "nation": "American",
+    "score": 192
+   },
+   {
+    "leader": "Suryavarman II",
+    "nation": "Khmer",
+    "score": 181
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 145
+   },
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 139
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "78",
+   "won": false,
+   "score": 145,
+   "fitness": 0.81,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 0.746,
+    "score": 136,
+    "rival_score": 182.2,
+    "cities_50": 4,
+    "rival_cities_50": 9.8,
+    "cities": 24,
+    "rival_cities": 29.5,
+    "techs": 24,
+    "rival_techs": 36.2,
+    "units": 80,
+    "gold": 48,
+    "poor_share": 0.0,
+    "unrest_share": 0.15,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "spaet78b",
+  "last_turn": 141,
+  "player": "CivConqueror",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 184
+   },
+   {
+    "leader": "Suryavarman II",
+    "nation": "Khmer",
+    "score": 177
+   },
+   {
+    "leader": "Andrew Johnson",
+    "nation": "American",
+    "score": 175
+   },
+   {
+    "leader": "CivConqueror",
+    "nation": "German",
+    "score": 166
+   },
+   {
+    "leader": "Jasaw Chan K'awiil I",
+    "nation": "Mayan",
+    "score": 136
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 26,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 150,
+    "third_guard_turn": 300,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 300
+   },
+   "seed": "78",
+   "won": false,
+   "score": 166,
+   "fitness": 0.988,
+   "review": {
+    "turn": 140,
+    "alive": true,
+    "fitness": 0.945,
+    "score": 159,
+    "rival_score": 168.2,
+    "cities_50": 3,
+    "rival_cities_50": 9.5,
+    "cities": 22,
+    "rival_cities": 25.0,
+    "techs": 36,
+    "rival_techs": 37.5,
+    "units": 54,
+    "gold": 40,
+    "poor_share": 0.0,
+    "unrest_share": 0.22,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "t-alt-11",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 167
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 153
+   },
+   {
+    "leader": "Grover Cleveland",
+    "nation": "American",
+    "score": 146
+   },
+   {
+    "leader": "Indira Gandhi",
+    "nation": "Indian",
+    "score": 118
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 80
+   }
+  ]
+ },
+ {
+  "name": "t-alt-22",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Vsevolod Bolshoe Gnezdo",
+    "nation": "Russian",
+    "score": 162
+   },
+   {
+    "leader": "Mao Zedong",
+    "nation": "Chinese",
+    "score": 154
+   },
+   {
+    "leader": "Deganawidah",
+    "nation": "Iroquois",
+    "score": 131
+   },
+   {
+    "leader": "Ahuitzotl",
+    "nation": "Aztec",
+    "score": 125
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 87
+   }
+  ]
+ },
+ {
+  "name": "t-neu-11",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Munmu",
+    "nation": "Korean",
+    "score": 173
+   },
+   {
+    "leader": "Grover Cleveland",
+    "nation": "American",
+    "score": 161
+   },
+   {
+    "leader": "Indira Gandhi",
+    "nation": "Indian",
+    "score": 143
+   },
+   {
+    "leader": "Adolphe Thiers",
+    "nation": "French",
+    "score": 101
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 80
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 18,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 40,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 40,
+    "wonders_from": 100
+   },
+   "seed": "11",
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.551,
+    "score": 78,
+    "rival_score": 141.5,
+    "cities_50": 5,
+    "rival_cities_50": 8.2,
+    "cities": 15,
+    "rival_cities": 18.8,
+    "techs": 17,
+    "rival_techs": 27.2,
+    "units": 29,
+    "gold": 52,
+    "poor_share": 0.0,
+    "unrest_share": 0.07,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "t-neu-22",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Deganawidah",
+    "nation": "Iroquois",
+    "score": 161
+   },
+   {
+    "leader": "Ahuitzotl",
+    "nation": "Aztec",
+    "score": 160
+   },
+   {
+    "leader": "Vsevolod Bolshoe Gnezdo",
+    "nation": "Russian",
+    "score": 154
+   },
+   {
+    "leader": "Mao Zedong",
+    "nation": "Chinese",
+    "score": 119
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 92
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 18,
+    "city_distance": 3,
+    "settlers_at_once": 4,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 40,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 40,
+    "wonders_from": 100
+   },
+   "seed": "22",
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.6,
+    "score": 89,
+    "rival_score": 148.2,
+    "cities_50": 7,
+    "rival_cities_50": 9.0,
+    "cities": 18,
+    "rival_cities": 20.2,
+    "techs": 18,
+    "rival_techs": 30.5,
+    "units": 38,
+    "gold": 79,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tausch-0-301",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 183
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 182
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 173
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 142
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 107
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 107,
+   "fitness": 0.629,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.608,
+    "score": 100,
+    "rival_score": 164.5,
+    "cities_50": 7,
+    "rival_cities_50": 10.2,
+    "cities": 17,
+    "rival_cities": 24.0,
+    "techs": 24,
+    "rival_techs": 30.0,
+    "units": 39,
+    "gold": 97,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "expanded too slowly",
+     "settlers_at_once",
+     1
+    ],
+    [
+     "expanded too slowly",
+     "second_guard_turn",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tausch-0-302",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 171
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 154
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 150
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 124
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 108
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 124,
+   "fitness": 0.851,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.833,
+    "score": 122,
+    "rival_score": 146.5,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 18,
+    "rival_cities": 20.5,
+    "techs": 30,
+    "rival_techs": 30.8,
+    "units": 53,
+    "gold": 45,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tausch-1-301",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 176
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 165
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 153
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 135
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 109
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 109,
+   "fitness": 0.693,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.693,
+    "score": 107,
+    "rival_score": 154.5,
+    "cities_50": 9,
+    "rival_cities_50": 10.2,
+    "cities": 19,
+    "rival_cities": 24.5,
+    "techs": 23,
+    "rival_techs": 28.2,
+    "units": 43,
+    "gold": 54,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tausch-1-302",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 164
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 159
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 151
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 126
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 122
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 122,
+   "fitness": 0.813,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.805,
+    "score": 121,
+    "rival_score": 150.2,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 18,
+    "rival_cities": 20.5,
+    "techs": 30,
+    "rival_techs": 30.8,
+    "units": 51,
+    "gold": 42,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 2
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tk",
+  "last_turn": 61,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 39
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 36
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 34
+   },
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 34
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 31
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 31,
+   "fitness": 0.867,
+   "review": {
+    "turn": 60,
+    "alive": true,
+    "fitness": 0.8,
+    "score": 28,
+    "rival_score": 35.0,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 10,
+    "rival_cities": 15.0,
+    "techs": 5,
+    "rival_techs": 6.8,
+    "units": 18,
+    "gold": 65,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tn-301",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 176
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 165
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 153
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 135
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 109
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 109,
+   "fitness": 0.693,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.693,
+    "score": 107,
+    "rival_score": 154.5,
+    "cities_50": 9,
+    "rival_cities_50": 10.2,
+    "cities": 19,
+    "rival_cities": 24.5,
+    "techs": 23,
+    "rival_techs": 28.2,
+    "units": 43,
+    "gold": 54,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "too few cities at the end",
+     "city_target",
+     1
+    ],
+    [
+     "too few cities at the end",
+     "city_distance",
+     -1
+    ],
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "tn-302",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 169
+   },
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 160
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 144
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 123
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 118
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 118,
+   "fitness": 0.792,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.782,
+    "score": 115,
+    "rival_score": 147.0,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 18,
+    "rival_cities": 21.2,
+    "techs": 30,
+    "rival_techs": 30.5,
+    "units": 49,
+    "gold": 56,
+    "poor_share": 0.01,
+    "unrest_share": 0.0,
+    "cities_lost": 1
+   },
+   "lessons": [
+    [
+     "lost cities",
+     "second_guard_turn",
+     -1
+    ],
+    [
+     "lost cities",
+     "third_guard_turn",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "to-301",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Thupa Inka Yupanki",
+    "nation": "Inca",
+    "score": 161
+   },
+   {
+    "leader": "Hrolf Gangr",
+    "nation": "Viking",
+    "score": 150
+   },
+   {
+    "leader": "Zhou Enlai",
+    "nation": "Chinese",
+    "score": 141
+   },
+   {
+    "leader": "Tokugawa Ieyasu",
+    "nation": "Japanese",
+    "score": 137
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 110
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "301",
+   "won": false,
+   "score": 110,
+   "fitness": 0.747,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.74,
+    "score": 107,
+    "rival_score": 144.5,
+    "cities_50": 9,
+    "rival_cities_50": 10.0,
+    "cities": 22,
+    "rival_cities": 19.2,
+    "techs": 23,
+    "rival_techs": 30.0,
+    "units": 51,
+    "gold": 56,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": [
+    [
+     "fell behind in research",
+     "tax_start",
+     -1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "to-302",
+  "last_turn": 121,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Kaintwakon",
+    "nation": "Iroquois",
+    "score": 164
+   },
+   {
+    "leader": "Tekun Umam",
+    "nation": "Mayan",
+    "score": 163
+   },
+   {
+    "leader": "Edward Longshanks",
+    "nation": "English",
+    "score": 152
+   },
+   {
+    "leader": "Louis XIV",
+    "nation": "French",
+    "score": 129
+   },
+   {
+    "leader": "CivPlayerOne",
+    "nation": "German",
+    "score": 126
+   }
+  ],
+  "result": {
+   "params": {
+    "city_target": 24,
+    "city_distance": 3,
+    "settlers_at_once": 5,
+    "guards": 1,
+    "second_guard_turn": 90,
+    "third_guard_turn": 220,
+    "gold_reserve": 25,
+    "poor_below": 15,
+    "workers_per_city": 0.6,
+    "tax_start": 20,
+    "wonders_from": 100
+   },
+   "seed": "302",
+   "won": false,
+   "score": 126,
+   "fitness": 0.829,
+   "review": {
+    "turn": 120,
+    "alive": true,
+    "fitness": 0.83,
+    "score": 126,
+    "rival_score": 151.8,
+    "cities_50": 12,
+    "rival_cities_50": 9.8,
+    "cities": 21,
+    "rival_cities": 20.2,
+    "techs": 30,
+    "rival_techs": 30.5,
+    "units": 51,
+    "gold": 29,
+    "poor_share": 0.0,
+    "unrest_share": 0.0,
+    "cities_lost": 0
+   },
+   "lessons": []
+  }
+ },
+ {
+  "name": "v1",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "John Marshall",
+    "nation": "Marshallese",
+    "score": 952
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 264
+   },
+   {
+    "leader": "Park Geun-hye",
+    "nation": "South Korean",
+    "score": 214
+   },
+   {
+    "leader": "France-Albert René",
+    "nation": "Seychellois",
+    "score": 93
+   },
+   {
+    "leader": "John Curtin",
+    "nation": "Australian",
+    "score": 63
+   }
+  ]
+ },
+ {
+  "name": "v2",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Petar Krešimir IV",
+    "nation": "Croatian",
+    "score": 1249
+   },
+   {
+    "leader": "Josef Wenzel",
+    "nation": "Liechtensteiner",
+    "score": 359
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 241
+   },
+   {
+    "leader": "Gamal Abdel Nasser",
+    "nation": "Egyptian Arab",
+    "score": 203
+   },
+   {
+    "leader": "John Guise",
+    "nation": "Papua New Guinean",
+    "score": 172
+   },
+   {
+    "leader": "Unassigned",
+    "nation": "Micronesian",
+    "score": 75
+   }
+  ]
+ },
+ {
+  "name": "v3",
+  "last_turn": 401,
+  "player": "CivPlayerOne",
+  "gemma": false,
+  "finished": true,
+  "final_scores": [
+   {
+    "leader": "Lauri Kristian Relander",
+    "nation": "Finnish",
+    "score": 817
+   },
+   {
+    "leader": "Dragoş",
+    "nation": "Moldovan",
+    "score": 392
+   },
+   {
+    "leader": "Gemma",
+    "nation": "German",
+    "score": 259
+   },
+   {
+    "leader": "John Diefenbaker",
+    "nation": "Canadian",
+    "score": 233
+   },
+   {
+    "leader": "Svyatoslav Igorovych",
+    "nation": "Ukrainian",
+    "score": 70
+   }
+  ]
+ },
+ {
+  "name": "voll1",
+  "last_turn": 359,
+  "player": "CivPlayerOne",
+  "gemma": true,
+  "finished": false
+ }
+]

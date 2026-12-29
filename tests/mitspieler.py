@@ -4,7 +4,7 @@ Die Strategie waehlt alle paar Runden ein lokales Modell ueber Ollama, die einze
 Zuege macht dieses Programm. Aufruf:  python tests/mitspieler.py [Ausgabeordner]
 Umgebungsvariablen: ADRESSE, MODELL (leer = ohne Modell), RUNDEN, STUFE, VOLK, TAKT
 """
-import asyncio, collections, json, os, sys, time, traceback, urllib.request
+import asyncio, collections, heapq, json, os, sys, time, traceback, urllib.request
 from pathlib import Path
 import websockets
 import learning
@@ -56,7 +56,15 @@ def bit(roh, nr):
 
 
 class Partie:
+    builder = os.environ.get("BUILDER") != "0"      # dense cities, road network and caravans
+
     def __init__(self):
+        self.extras = {}
+        self.no_site = -99                          # last turn in which a settler found no place for a city
+        self.most_cities, self.grown = 0, 0         # largest number of cities so far and the turn it was reached
+        self.road_crew = set()                      # workers that connect the cities instead of working on their own
+        self.road_plan = []
+        self.caravans = {}                          # caravan -> (home city, target city)
         self.ws = None
         self.ich = None
         self.conn = None
@@ -165,6 +173,8 @@ class Partie:
             self.techs[p["id"]] = p
         elif n == 148:
             self.voelker[p["id"]] = p
+        elif n == EXTRA_PACKET:
+            self.extras[p.get("rule_name") or p.get("name")] = p["id"]
         elif n == 151:
             self.gelaende[p["id"]] = p
         elif n == 145:
@@ -264,9 +274,126 @@ class Partie:
                            "Desert": 1, "Swamp": 1, "Jungle": 1}.get(self.art(n) if n is not None else None, 0)
         return punkte
 
+    def closeness(self, t):
+        """Prefer sites next to the own cities: short roads, easy to defend, no gaps for rivals."""
+        if not self.builder:
+            return 0
+        near = min((self.abstand(t, s["tile"]) for s in self.meine(self.staedte)), default=0)
+        return 6 if 0 < near <= 4 else 3 if near == 5 else -3 * max(0, near - 6)
+
+    def land(self, t):
+        return self.art(t) not in (None, "Ocean", "Deep Ocean", "Lake", "Inaccessible")
+
+    def has_road(self, t):
+        return any(bit(self.felder.get(t, {}).get("extras"), self.extras[n]) for n in ("Road", "Railroad") if n in self.extras)
+
+    def connection(self, a, b):
+        """Cheapest land route between two cities; existing roads are almost free. Returns the tiles without a road."""
+        cost, before, heap = {a: 0}, {}, [(0, a)]
+        while heap:
+            c, t = heapq.heappop(heap)
+            if t == b:
+                way = []
+                while t != a:
+                    way.append(t)
+                    t = before[t]
+                return [t for t in way if t != b and not self.has_road(t)]
+            if c > cost[t] or c > 14:
+                continue
+            x, y = self.xy(t)
+            for dx, dy in RICHTUNG:
+                n = self.feld(x + dx, y + dy)
+                if n is None or not self.land(n) or self.felder[n].get("owner") not in (None, 255, self.ich):
+                    continue
+                k = c + (0.1 if self.has_road(n) else 2 if self.art(n) in ("Mountains", "Jungle", "Swamp") else 1)
+                if k < cost.get(n, 99):
+                    cost[n], before[n] = k, t
+                    heapq.heappush(heap, (k, n))
+        return []
+
+    def plan_roads(self):
+        """Join all own cities to one network, always taking the closest city next."""
+        cities = sorted((s["tile"] for s in self.meine(self.staedte)))
+        plan, joined = [], cities[:1]
+        rest = set(cities[1:])
+        while rest and "Road" in self.extras:
+            a, b = min(((a, b) for a in joined for b in rest), key=lambda k: (self.abstand(*k), k))
+            rest.remove(b)
+            joined.append(b)
+            if self.abstand(a, b) <= 8:
+                plan += self.connection(a, b)
+        self.road_plan = list(dict.fromkeys(plan))
+
+    async def build_road(self, e):
+        """One worker of the road crew. False if there is nothing to do for it."""
+        if e.get("activity") == 13:
+            return True
+        taken = {o.get("road") for o in self.meine(self.einheiten) if o["id"] != e["id"]}
+        open_tiles = [t for t in self.road_plan if t not in taken and self.schlecht["road", t] < 4 and not self.has_road(t)]
+        tile = min(open_tiles, key=lambda t: self.abstand(t, e["tile"]), default=None)
+        if tile is None or self.bedroht(tile):
+            e.pop("road", None)
+            return False
+        e["road"] = tile
+        if e.get("ssa_controller", 0):
+            await self.send(74, unit_id=e["id"], agent=0)
+        if tile == e["tile"]:
+            self.schlecht["road", tile] += 1
+            self.zaehler["Roads ordered"] += 1
+            await self.send(222, unit_id=e["id"], activity=13, target=self.extras["Road"])
+        elif not await self.gehe(e, tile):
+            self.schlecht["road", tile] += 2
+        return True
+
+    def way(self, a, b):
+        (ax, ay), (bx, by) = self.xy(a), self.xy(b)
+        dx = abs(ax - bx)
+        return min(dx, self.xsize - dx) + abs(ay - by)
+
+    def trade_target(self, home):
+        """Best city for a trade route: far away, foreign ones count twice. Two routes per own city."""
+        used = collections.Counter(c for pair in self.caravans.values() for c in pair)
+        if used[home["id"]] >= 2:
+            return None
+        best, target = 0, None
+        for s in list(self.staedte.values()):
+            if "tile" not in s or s["id"] == home["id"] or used[s["id"]] >= 2 or (home["id"], s["id"]) in self.caravans.values():
+                continue
+            own, way = s.get("owner") == self.ich, self.way(home["tile"], s["tile"])
+            if not 9 <= way <= 30 or self.schlecht["trade", home["id"], s["id"]] > 2:
+                continue
+            if not own and self.beziehung.get(s.get("owner")) not in (DS["PEACE"], DS["ALLIANCE"]):
+                continue
+            value = (way + 3 * s.get("size", 1)) * (1 if own else 2)
+            if value > best:
+                best, target = value, s
+        return target
+
+    async def caravan(self, e):
+        home = self.staedte.get(e.get("homecity"))
+        if not home:
+            return
+        target = self.staedte.get(self.caravans.get(e["id"], (0, 0))[1])
+        if not target:
+            self.caravans.pop(e["id"], None)
+            target = self.trade_target(home)
+            if not target:
+                return
+            self.caravans[e["id"]] = (home["id"], target["id"])
+        if self.abstand(e["tile"], target["tile"]) <= 1:
+            tries = self.schlecht["enter", e["id"]] = self.schlecht["enter", e["id"]] + 1
+            self.zaehler["Caravans arrived"] += tries == 1
+            # First a lasting route, otherwise at least the one-time revenue
+            await self.send(84, action_type=20 if tries < 3 else 21, actor_id=e["id"], target_id=target["id"], sub_tgt_id=0, name="")
+        elif not await self.gehe(e, target["tile"]):
+            key = "trade", home["id"], target["id"]
+            self.schlecht[key] += 1
+            if self.schlecht[key] > 2:
+                self.caravans.pop(e["id"])
+
     async def siedler(self, e):
         hier = self.bauplatz(e["tile"])
-        beste, ziel = hier + 4, e["tile"] if hier > 0 else None
+        beste, ziel = hier + 4 + (self.closeness(e["tile"]) if hier > 0 else 0), e["tile"] if hier > 0 else None
         x, y = self.xy(e["tile"])
         weite = 3 if self.runde < 5 else 9
         belegt = {o.get("ziel") for o in self.meine(self.einheiten) if o["id"] != e["id"]}
@@ -276,11 +403,13 @@ class Partie:
                 if t is None or t in belegt or self.schlecht[e["id"], t] > 1:
                     continue
                 p = self.bauplatz(t)
+                p += self.closeness(t) if p > 0 else 0
                 if p > 0 and p - 2 * max(abs(dx), abs(dy)) > beste:
                     beste, ziel = p - 2 * max(abs(dx), abs(dy)), t
         if e.get("ziel") and self.bauplatz(e["ziel"]) > 0 and self.schlecht[e["id"], e["ziel"]] < 2:
             ziel = e["ziel"]
         if ziel is None:
+            self.no_site = self.runde
             stadt = min((s for s in self.meine(self.staedte)), default=None,
                         key=lambda s: self.abstand(s["tile"], e["tile"]))
             if stadt and stadt["tile"] == e["tile"]:
@@ -299,6 +428,11 @@ class Partie:
     async def ziehen(self):
         staedte = self.meine(self.staedte)
         wachen = collections.Counter()
+        if self.builder:
+            workers = sorted(e["id"] for e in self.meine(self.einheiten) if self.ist(e, "Workers", "Engineers"))
+            self.road_crew = set(workers[1::3])
+            if self.runde % 3 == 0:
+                self.plan_roads()
         for e in self.meine(self.einheiten):
             typ = self.utypen.get(e.get("type"), {})
             if not typ or not e.get("movesleft"):
@@ -319,7 +453,11 @@ class Partie:
                         await self.gehe(e, ziel["tile"])
                 elif heim and e.get("activity") not in (4, 10):
                     await self.send(222, unit_id=e["id"], activity=10, target=-1)
+            elif self.builder and self.ist(e, "Caravan", "Freight"):
+                await self.caravan(e)
             elif self.ist(e, "Workers", "Engineers"):
+                if e["id"] in self.road_crew and await self.build_road(e):
+                    continue
                 if e.get("ssa_controller", 0) != 1:
                     await self.send(74, unit_id=e["id"], agent=1)
             elif self.ist(e, "Explorer") or (self.runde < 40 and self.ist(e, "Horsemen")):
@@ -344,6 +482,12 @@ class Partie:
     def fuehrer(self):
         return next((e for e in self.meine(self.einheiten) if self.ist(e, "Leader")), None)
 
+    def raiders_near(self, tile):
+        """Barbarians that can reach the tile within a few turns."""
+        return self.builder and any(
+            "tile" in e and self.name(self.voelker, self.spieler.get(e.get("owner"), {}).get("nation")) in ("Barbarian", "Pirate")
+            and self.abstand(e["tile"], tile) <= 9 for e in list(self.einheiten.values()))
+
     def bedroht(self, tile):
         """Feindliche Einheiten (Krieg oder Barbaren) in der Naehe eines Feldes."""
         n = 0
@@ -360,7 +504,7 @@ class Partie:
     def soll_wachen(self, tile):
         chef = self.fuehrer()
         return (PARAMS["guards"] + (self.runde > PARAMS["second_guard_turn"]) + (self.runde > PARAMS["third_guard_turn"])
-                + min(2, self.bedroht(tile)) + (3 if chef and chef["tile"] == tile and self.runde > 25 else 0))
+                + max(min(2, self.bedroht(tile)), 2 * self.raiders_near(tile)) + (3 if chef and chef["tile"] == tile and self.runde > 25 else 0))
 
     def unruhe(self, s):
         letzte = lambda k: (s.get(k) or [0])[-1]
@@ -393,7 +537,7 @@ class Partie:
         for giver, kind, value in clauses:
             await self.send(99, counterpart=nr, giver=giver, type=kind, value=value)
         await self.send(103, counterpart=nr)
-        for _ in range(20):                         # the confirmation takes a moment
+        for _ in range(60):                         # the confirmation takes a moment, longer on a busy server
             await asyncio.sleep(0.02)
             if self.treaties > before:
                 return True
@@ -452,7 +596,19 @@ class Partie:
         if wachen < self.soll_wachen(s["tile"]) and krieger:
             return EINHEIT, max(krieger, key=lambda i: self.utypen[i].get("defense_strength", 0))
         # Also in cities of size 1: they collect production while they grow
-        if "Settlers" in kann_e and staedte + siedler < PARAMS["city_target"] and siedler < PARAMS["settlers_at_once"]:
+        at_once = PARAMS["settlers_at_once"]
+        if self.builder:                            # the bigger the empire, the more settlers, until the land is full
+            if staedte > self.most_cities:
+                self.most_cities, self.grown = staedte, self.runde
+            stuck = self.runde - self.no_site < 25 or siedler > 1 and self.runde - self.grown > 12
+            at_once = 0 if stuck else max(at_once, staedte // 3)
+            # Settlers must not crowd out the workers, otherwise the land stays bare
+            crew = next((n for n in ("Engineers", "Workers") if n in kann_e), None)
+            if crew and staedte >= 4 and arbeiter < staedte * PARAMS["workers_per_city"] / 2:
+                return EINHEIT, kann_e[crew]
+        # Raiders wipe out a city of size 1 instead of capturing it, so do not shrink cities that far once they roam
+        too_small = self.builder and self.runde > 55 and s.get("size", 1) < 3
+        if "Settlers" in kann_e and staedte + siedler < PARAMS["city_target"] and siedler < at_once and not too_small:
             return EINHEIT, kann_e["Settlers"]
         for n in ("Engineers", "Workers"):
             if n in kann_e and arbeiter < max(1, staedte * PARAMS["workers_per_city"]):
@@ -471,6 +627,10 @@ class Partie:
         schutz = ["City Walls"] if self.bedroht(s["tile"]) > 1 or chef and chef["tile"] == s["tile"] else []
         if arm and not ruhe:                        # Unterhalt sparen, lieber Geld machen
             return (GEBAEUDE, kann_g["Coinage"]) if "Coinage" in kann_g else None
+        if self.builder and not ruhe and not grow and "Library" in hat and (s.get("surplus") or [0, 0])[1] >= 4:
+            cart = next((n for n in ("Freight", "Caravan") if n in kann_e), None)
+            if cart and self.trade_target(s):
+                return EINHEIT, kann_e[cart]
         # Buildings cost gold every turn, a tiny city does not earn that back
         small = {"Temple": 4, "Library": 3, "Marketplace": 5, "Barracks": 99, "City Walls": 3}
         early = {n for n, need in small.items() if size < need and n not in ruhe + schutz}
@@ -687,6 +847,7 @@ class Partie:
         return fertig
 
 
+EXTRA_PACKET = 232                                  # one kind of tile improvement: road, mine, ...
 ACTION_COUNT = GUI_WEB = 0                          # liest konstanten() aus dem Client
 HARMLOS = set()
 DS, CLAUSE = {}, {}
